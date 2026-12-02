@@ -1,0 +1,67 @@
+/* Day 9: typed CSS attr() */
+@layer day9 {
+  .dancers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    gap: 0.6rem 1.4rem;
+    max-inline-size: 25rem;
+    margin-inline: auto;
+
+    i {
+      --hue: attr(data-hue type(<number>), 210);
+      --spin: attr(data-spin type(<angle>), 0deg);
+      font-style: normal;
+      line-height: 1;
+      font-size: attr(data-size type(<length>), 2.5rem);
+      rotate: var(--spin);
+      color: oklch(46% 0.13 var(--hue));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-trigger: none) {
+      .dancers i {
+        animation:
+          pop-in 620ms var(--spring) both,
+          flake-dance 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation-duration: 620ms, attr(data-speed type(<time>), 2.6s);
+        animation-delay:
+          calc(120ms + sibling-index() * 55ms),
+          calc(sibling-index() * -0.37s);
+        animation-trigger:
+          var(--trig) play-forwards play-backwards,
+          var(--trig) play pause;
+      }
+    }
+  }
+
+  @keyframes flake-dance {
+    from {
+      translate: 0 0.3rem;
+      rotate: calc(var(--spin) - 18deg);
+    }
+    to {
+      translate: 0 -0.65rem;
+      rotate: calc(var(--spin) + 18deg);
+    }
+  }
+
+  @supports (font-size: attr(data-size type(<length>), 1rem)) {
+    .support-pill[data-feature="attr"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+}

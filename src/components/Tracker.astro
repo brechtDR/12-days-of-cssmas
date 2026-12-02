@@ -1,0 +1,32 @@
+---
+const days = [
+  { num: 1, label: 'Day 1: sibling-index()' },
+  { num: 2, label: 'Day 2: CSS if()' },
+  { num: 3, label: 'Day 3: CSS shape()' },
+  { num: 4, label: 'Day 4: @function' },
+  { num: 5, label: 'Day 5: scroll triggers' },
+  { num: 6, label: 'Day 6: customizable select' },
+  { num: 7, label: 'Day 7: corner-shape' },
+  { num: 8, label: 'Day 8: CSS random()' },
+  { num: 9, label: 'Day 9: typed attr()' },
+  { num: 10, label: 'Day 10: anchor positioning' },
+  { num: 11, label: 'Day 11: scroll-driven animations' },
+  { num: 12, label: 'Day 12: sibling-count()' },
+];
+---
+
+<nav class="tracker" aria-label="Jump to day">
+  <div class="tracker-inner">
+    <ol>
+      {
+        days.map(({ num, label }) => (
+          <li data-day={`--day-${num}`}>
+            <a href={`#day-${num}`} aria-label={label}>
+              {num}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</nav>

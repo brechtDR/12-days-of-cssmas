@@ -1,0 +1,115 @@
+/* Day 4: native CSS @function */
+@layer day4 {
+  .baubles {
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    gap: clamp(0.85rem, 3cqi, 1.85rem);
+    padding-block-start: 0.5rem;
+    border-block-start: 5px solid var(--wood);
+    border-radius: 2px;
+    min-block-size: 16rem;
+
+    i {
+      --hue: attr(data-hue type(<number>), 24);
+      --drop: calc(2rem + mod(sibling-index() * 3, 4) * 1.45rem);
+      --fill: oklch(50% 0.14 var(--hue));
+      --band: oklch(78% 0.085 var(--hue));
+      --fill: --bauble-fill(var(--hue));
+      --band: --bauble-band(var(--hue));
+      position: relative;
+      inline-size: clamp(3.6rem, 11cqi, 4.9rem);
+      aspect-ratio: 1;
+      margin-block-start: var(--drop);
+      border-radius: 50%;
+      background:
+        linear-gradient(
+          to bottom,
+          transparent 0 40%,
+          var(--band) 40% 58%,
+          transparent 58%
+        ),
+        linear-gradient(
+          to right,
+          var(--fill) 0 50%,
+          color-mix(in oklch, var(--fill), var(--ink) 16%) 50% 100%
+        );
+      transform-origin: 50% calc(-1 * var(--drop));
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-end: calc(100% - 0.15rem);
+        inset-inline-start: 50%;
+        translate: -50% 0;
+        inline-size: 1.05rem;
+        block-size: calc(var(--drop) + 0.65rem);
+        background:
+          linear-gradient(var(--gold-deep), var(--gold-deep)) bottom / 100%
+            0.55rem no-repeat,
+          linear-gradient(var(--wood), var(--wood)) top / 2px 100% no-repeat;
+        border-radius: 2px;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        inline-size: 0.5rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background-color: var(--paper);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-trigger: none) {
+      .baubles i {
+        animation:
+          drop-in 780ms var(--spring) both,
+          swing 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation-delay:
+          --stagger(110ms, 140ms),
+          calc(sibling-index() * -0.65s);
+        animation-duration: 780ms, calc(2.4s + sibling-index() * 0.25s);
+        animation-trigger:
+          var(--trig) play-forwards play-backwards,
+          var(--trig) play pause;
+      }
+    }
+  }
+
+  @keyframes drop-in {
+    from {
+      translate: 0 -3.5rem;
+      opacity: 0;
+    }
+  }
+
+  @keyframes swing {
+    from {
+      rotate: -4.5deg;
+    }
+    to {
+      rotate: 4.5deg;
+    }
+  }
+
+  @supports (color: --bauble-fill(24)) {
+    .support-pill[data-feature="function"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+}

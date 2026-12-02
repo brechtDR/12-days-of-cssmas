@@ -1,0 +1,147 @@
+@layer base {
+  html {
+    background-color: var(--ink);
+    scrollbar-color: oklch(72% 0.08 82 / 0.45) transparent;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    timeline-scope:
+      --day-1, --day-2, --day-3, --day-4, --day-5, --day-6, --day-7, --day-8,
+      --day-9, --day-10, --day-11, --day-12;
+
+    min-block-size: 100svh;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  .svg-defs {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 100;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    translate: 0 -200%;
+
+    &:focus-visible {
+      translate: 0 0;
+    }
+  }
+
+  :where(h1, h2) {
+    text-box: trim-both cap alphabetic;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(code, pre) {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .snow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: clip;
+
+    i {
+      --i: sibling-index();
+      position: absolute;
+      inset-inline-start: calc(mod(var(--i) * 37, 100) * 1%);
+      inset-block-start: calc(mod(var(--i) * 53, 100) * 1%);
+      inline-size: calc(2px + mod(var(--i) * 7, 4) * 1px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: var(--paper);
+      opacity: calc(0.14 + mod(var(--i) * 11, 5) / 16);
+    }
+  }
+
+  :where(.cover, .tracker, .days, .finale) {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .snow i {
+      animation:
+        fall calc(12s + mod(var(--i) * 7, 9) * 1s) linear infinite,
+        sway calc(3.5s + mod(var(--i) * 5, 4) * 1s) cubic-bezier(0.37, 0, 0.63, 1)
+          infinite alternate;
+      animation-delay:
+        calc(mod(var(--i) * 13, 10) * -1.7s),
+        calc(sibling-index() * -0.4s);
+    }
+  }
+
+  @keyframes fall {
+    from {
+      translate: 0 -110vh;
+    }
+    to {
+      translate: 0 110vh;
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: translateX(-1.2vw);
+    }
+    to {
+      transform: translateX(1.2vw);
+    }
+  }
+}

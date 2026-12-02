@@ -1,0 +1,44 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const snippet = `<span class="sel">.heart i</span> {
+  <span class="prop">--side</span>: <span class="fn">attr</span>(data-side <span class="fn">type</span>(&lt;custom-ident&gt;));
+  <span class="prop">inset-inline-start</span>: <span class="fn">if</span>(<span class="fn">style</span>(--side: right): <span class="val">6rem</span>; <span class="kw">else</span>: <span class="val">0</span>);
+  <span class="prop">transform-origin</span>: <span class="fn">if</span>(<span class="fn">style</span>(--side: right): <span class="val">0 100%</span>; <span class="kw">else</span>: <span class="val">100% 100%</span>);
+  <span class="prop">rotate</span>: <span class="fn">if</span>(<span class="fn">style</span>(--side: right): <span class="val">-45deg</span>; <span class="kw">else</span>: <span class="val">45deg</span>);
+  <span class="prop">background-color</span>: <span class="fn">if</span>(<span class="fn">style</span>(--side: left): <span class="fn">var</span>(--red); <span class="kw">else</span>: <span class="fn">var</span>(--red-deep));
+}`;
+---
+
+<section class="day" id="day-2" data-trigger="--day-2" aria-labelledby="day-2-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>second</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-2-title" class="gift">
+        <span>Two</span> <span><code>if()</code></span> <span>doves</span>
+      </h2>
+    </div>
+
+    <div class="stage doves" aria-hidden="true">
+      <div class="heart">
+        <i data-side="left"></i>
+        <i data-side="right"></i>
+      </div>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Inline CSS conditionals branch position, pivot, angle, and color
+      from a single custom property without duplicating rule blocks.
+    </p>
+
+    <SupportBar
+      featureId="if"
+      feature="if"
+      status="limited"
+      browsers={{ chrome: '137', edge: '137', firefox: false, safari: false }}
+    />
+  </div>
+</section>

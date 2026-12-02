@@ -1,0 +1,67 @@
+@layer components {
+  .finale-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.18em;
+    padding-inline: 0.25em;
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-weight: 900;
+    line-height: 1.15;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+    color: var(--gold);
+
+    .count {
+      counter-reset: gifts var(--count);
+
+      &::before {
+        content: counter(gifts);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .gifts-label {
+      font-size: 0.36em;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--paper);
+      padding-inline-end: 0.15em;
+    }
+  }
+
+  .finale-wish {
+    max-inline-size: 16ch;
+    font-size: clamp(2.1rem, 6.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+    text-wrap: balance;
+
+    span {
+      display: inline-block;
+
+      &:nth-child(5) {
+        font-style: italic;
+        color: var(--gold);
+      }
+    }
+  }
+
+  .finale-sign {
+    max-inline-size: 42ch;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: oklch(82% 0.03 84);
+
+    a {
+      color: var(--gold);
+      text-underline-offset: 0.25em;
+    }
+  }
+}

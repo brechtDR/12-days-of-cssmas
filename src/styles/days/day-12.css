@@ -1,0 +1,111 @@
+/* Day 12: sibling-count() radial drum circle */
+@layer day12 {
+  .drums {
+    grid-template-areas: "all";
+
+    > * {
+      grid-area: all;
+    }
+
+    b {
+      font-size: clamp(3rem, 10cqi, 4.75rem);
+      font-weight: 900;
+      line-height: 1;
+      font-variation-settings:
+        "SOFT" 100,
+        "WONK" 1;
+      color: var(--red-deep);
+    }
+  }
+
+  .drum-ring {
+    inline-size: min(76%, 16.75rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px dashed oklch(61% 0.1 72 / 0.45);
+  }
+
+  .drum-circle {
+    container-type: inline-size;
+    position: relative;
+    inline-size: min(100%, 22.5rem);
+    aspect-ratio: 1;
+
+    i {
+      --angle: calc(360deg / sibling-count() * sibling-index() - 90deg);
+      --drum-rim: #a32b29;
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: 18cqi;
+      aspect-ratio: 1;
+      translate: calc(cos(var(--angle)) * 38cqi - 50%)
+        calc(sin(var(--angle)) * 38cqi - 50%);
+
+      &:nth-child(even) {
+        --drum-rim: #2a5d48;
+      }
+
+      svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-trigger: none) {
+      .drum-circle i {
+        animation:
+          drum-in 680ms var(--spring) both,
+          drum-beat 1.3s var(--ease-out) infinite;
+        animation-delay:
+          calc(100ms + sibling-index() * 45ms),
+          calc(900ms + sibling-index() / sibling-count() * 1.3s);
+        animation-trigger:
+          var(--trig) play-forwards play-backwards,
+          var(--trig) play pause;
+      }
+
+      .drums b {
+        animation: pop-in 580ms var(--spring) 650ms both;
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+    }
+  }
+
+  @keyframes drum-in {
+    from {
+      scale: 0.84;
+      opacity: 0;
+    }
+  }
+
+  @keyframes drum-beat {
+    0%,
+    35%,
+    100% {
+      scale: 1;
+    }
+    10% {
+      scale: 1.14;
+    }
+  }
+
+  @supports (z-index: sibling-index()) {
+    .support-pill[data-feature="sibling-count"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+}

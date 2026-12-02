@@ -1,0 +1,100 @@
+@layer components {
+  .on-the {
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    color: var(--muted);
+
+    em {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--red);
+    }
+  }
+
+  .gift {
+    font-size: clamp(2.1rem, 6.2cqi, 3.9rem);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+    color: var(--red-deep);
+
+    > span {
+      display: inline-block;
+    }
+
+    code {
+      display: inline-block;
+      font-size: 0.58em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      padding: 0.16em 0.36em;
+      vertical-align: 0.12em;
+      color: var(--paper);
+      background-color: var(--pine);
+      border-radius: 0.4em;
+      corner-shape: squircle;
+    }
+  }
+
+  .snippet {
+    grid-area: snippet;
+    align-self: start;
+    overflow-x: auto;
+    padding: 1.15rem 1.35rem;
+    font-size: clamp(0.71rem, 1.35cqi, 0.81rem);
+    line-height: 1.65;
+    tab-size: 2;
+    color: oklch(91% 0.018 84);
+    background-color: var(--ink-code);
+    border-radius: 0.95rem;
+    corner-shape: squircle;
+    box-shadow:
+      inset 0 0 0 1px var(--ink-border),
+      0 8px 20px -12px oklch(8% 0.02 168 / 0.45);
+    scrollbar-width: thin;
+
+    .sel {
+      color: oklch(83% 0.11 82);
+    }
+
+    .prop {
+      color: oklch(81% 0.078 162);
+    }
+
+    .fn {
+      color: oklch(78% 0.125 25);
+    }
+
+    .val {
+      color: oklch(94% 0.02 85);
+    }
+
+    .kw {
+      color: oklch(80% 0.085 255);
+    }
+
+    .cm {
+      color: oklch(64% 0.03 165);
+      font-style: italic;
+    }
+  }
+
+  .note {
+    grid-area: note;
+    align-self: start;
+    max-inline-size: 50ch;
+    font-size: 1rem;
+    color: var(--paper-ink);
+
+    code {
+      font-size: 0.84em;
+      padding: 0.08em 0.32em;
+      background-color: var(--paper-2);
+      border-radius: 0.3em;
+    }
+  }
+}

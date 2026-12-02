@@ -1,0 +1,46 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const snippet = `<span class="sel">:root</span> {
+  <span class="prop">--fir</span>: <span class="fn">shape</span>(
+    <span class="kw">from</span> <span class="val">50% 0%</span>,
+    <span class="kw">curve to</span> <span class="val">74% 33%</span> <span class="kw">with</span> <span class="val">58% 18%</span>,
+    <span class="kw">line to</span> <span class="val">60% 30%</span>,
+    <span class="kw">curve to</span> <span class="val">88% 63%</span> <span class="kw">with</span> <span class="val">72% 48%</span>, <span class="cm">/* … */</span> <span class="kw">close</span>
+  );
+}
+<span class="sel">.firs i</span> {
+  <span class="prop">clip-path</span>: <span class="fn">var</span>(--fir);
+  <span class="prop">transform-origin</span>: <span class="val">50% 100%</span>;
+}`;
+---
+
+<section class="day" id="day-3" data-trigger="--day-3" aria-labelledby="day-3-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>third</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-3-title" class="gift">
+        <span>Three</span> <span>French</span> <span><code>shape()</code>s</span>
+      </h2>
+    </div>
+
+    <div class="stage firs-stage" aria-hidden="true">
+      <div class="firs"><i></i><i></i><i></i></div>
+      <div class="firs-ground"></div>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Responsive percentage-based Bézier curves inside <code>shape()</code> morph from saplings straight up out of the snow into sculpted winter firs.
+    </p>
+
+    <SupportBar
+      featureId="shape-function"
+      feature="shape"
+      status="newly"
+      browsers={{ chrome: '135', edge: '135', firefox: '148', safari: '18.4' }}
+    />
+  </div>
+</section>

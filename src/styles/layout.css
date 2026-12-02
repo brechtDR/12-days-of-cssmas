@@ -1,0 +1,203 @@
+@layer layout {
+  .cover {
+    block-size: 100svh;
+    view-timeline: --cover;
+  }
+
+  .cover-stage {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100svh;
+    display: grid;
+    place-items: center;
+    perspective: 2400px;
+    overflow: clip;
+  }
+
+  .tracker {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    padding: 0.65rem 0.75rem;
+    container-type: scroll-state;
+
+    ol {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    a {
+      display: grid;
+      place-items: center;
+      inline-size: 2.2rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid oklch(78% 0.125 82 / 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-decoration: none;
+      color: oklch(88% 0.04 82 / 0.85);
+      transition:
+        background-color 180ms var(--ease-out),
+        color 180ms var(--ease-out),
+        border-color 180ms var(--ease-out);
+
+      &:hover {
+        background-color: oklch(78% 0.125 82 / 0.18);
+        border-color: var(--gold);
+        color: var(--paper);
+      }
+    }
+  }
+
+  .tracker-inner {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition:
+      background-color 220ms var(--ease-out),
+      border-color 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+  }
+
+  @container scroll-state(stuck: top) {
+    .tracker-inner {
+      background-color: oklch(18% 0.032 168 / 0.94);
+      border-color: oklch(78% 0.125 82 / 0.25);
+      box-shadow: 0 10px 28px -10px oklch(0% 0 0 / 0.55);
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  @container style(--lit: 1) {
+    .tracker a {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+
+      &:hover {
+        background-color: var(--paper);
+        border-color: var(--paper);
+        color: var(--ink);
+      }
+    }
+  }
+
+  [data-trigger] {
+    --trig: attr(data-trigger type(<custom-ident>));
+  }
+
+  .day {
+    container: day / inline-size;
+    counter-reset: day-no sibling-index();
+    view-timeline: var(--trig);
+    timeline-trigger: var(--trig) view() entry 32% exit 75%;
+    display: grid;
+    place-items: center;
+    min-block-size: 100svh;
+    padding: 8vh 1rem;
+    scroll-margin-block-start: 4rem;
+  }
+
+  .page {
+    position: relative;
+    isolation: isolate;
+    inline-size: min(100%, 76rem);
+    display: grid;
+    gap: 1.35rem 3rem;
+    grid-template-areas:
+      "verse"
+      "stage"
+      "snippet"
+      "note"
+      "support";
+    padding: clamp(1.75rem, 4.5cqi, 3.75rem);
+    background-color: var(--paper);
+    color: var(--paper-ink);
+    border-radius: clamp(1.25rem, 3cqi, 2.25rem);
+    corner-shape: scoop;
+    box-shadow:
+      inset 0 0 0 1px oklch(100% 0 0 / 0.55),
+      0 0 0 1px oklch(22% 0.03 45 / 0.1),
+      0 24px 48px -20px oklch(5% 0.02 168 / 0.65);
+
+    &::before {
+      content: counter(day-no, upper-roman);
+      position: absolute;
+      z-index: -1;
+      inset-block-start: 0.16em;
+      inset-inline-end: 0.3em;
+      font-size: clamp(4.5rem, 16cqi, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      font-variation-settings:
+        "SOFT" 0,
+        "WONK" 0;
+      color: oklch(89% 0.02 80);
+      pointer-events: none;
+    }
+  }
+
+  @container day (width > 58rem) {
+    .page {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas:
+        "verse stage"
+        "snippet stage"
+        "note stage"
+        "support support";
+    }
+
+    .day:nth-child(even) .page {
+      grid-template-areas:
+        "stage verse"
+        "stage snippet"
+        "stage note"
+        "support support";
+
+      &::before {
+        inset-inline: 0.3em auto;
+      }
+    }
+  }
+
+  .verse {
+    grid-area: verse;
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+
+  .stage {
+    grid-area: stage;
+    align-self: center;
+    min-block-size: 19rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .finale {
+    --trig: --finale;
+    timeline-trigger: var(--trig) view() entry 38% exit 100%;
+    min-block-size: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 2rem;
+    padding: 18vh 1.5rem 15vh;
+    text-align: center;
+  }
+}

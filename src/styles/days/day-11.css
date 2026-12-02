@@ -1,0 +1,126 @@
+/* Day 11: scroll-driven animations (view-timeline + animation-range) */
+@layer day11 {
+  .regiment {
+    view-timeline: --regiment;
+    inline-size: 100%;
+    padding-block: 0.5rem;
+  }
+
+  .nutcrackers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 0.75rem 0.25rem;
+    max-inline-size: 27rem;
+    margin-inline: auto;
+  }
+
+  .nutcracker {
+    --idx: sibling-index();
+    --tunic: #a8322d;
+    --tunic-dark: #82221e;
+    --plume: #c83e37;
+    inline-size: clamp(3.3rem, 11cqi, 4.15rem);
+    flex-shrink: 0;
+
+    &:nth-child(3n + 2) {
+      --tunic: #2d5e49;
+      --tunic-dark: #1f4434;
+      --plume: #d4a33b;
+    }
+
+    &:nth-child(3n) {
+      --tunic: #2b456b;
+      --tunic-dark: #1e314d;
+      --plume: #c83e37;
+    }
+
+    svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      overflow: visible;
+    }
+
+    .nc-head {
+      transform-origin: 40px 64px;
+    }
+
+    .nc-jaw {
+      transform-origin: 40px 56px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .nutcracker .nc-head {
+        animation: head-bob linear both;
+        animation-timeline: --regiment;
+        animation-range:
+          cover calc(10% + (var(--idx) - 1) * 4%)
+          cover calc(48% + (var(--idx) - 1) * 4%);
+      }
+
+      .nutcracker .nc-jaw {
+        animation: jaw-clack linear both;
+        animation-timeline: --regiment;
+        animation-range:
+          cover calc(10% + (var(--idx) - 1) * 4%)
+          cover calc(48% + (var(--idx) - 1) * 4%);
+      }
+    }
+  }
+
+  @keyframes head-bob {
+    0%,
+    100% {
+      rotate: 0deg;
+      translate: 0 0;
+    }
+    22% {
+      rotate: -16deg;
+      translate: 0 -3px;
+    }
+    50% {
+      rotate: 5deg;
+      translate: 0 3.5px;
+    }
+    76% {
+      rotate: 15deg;
+      translate: 0 -2px;
+    }
+  }
+
+  @keyframes jaw-clack {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    22% {
+      translate: 0 5.5px;
+    }
+    48% {
+      translate: 0 0.5px;
+    }
+    74% {
+      translate: 0 5px;
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .support-pill[data-feature="scroll-driven"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+}

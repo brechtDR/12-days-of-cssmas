@@ -1,0 +1,49 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const snippet = `<span class="kw">@function</span> <span class="fn">--bauble-fill</span>(--hue) {
+  <span class="prop">result</span>: <span class="fn">oklch</span>(<span class="val">50% 0.14</span> <span class="fn">var</span>(--hue));
+}
+<span class="kw">@function</span> <span class="fn">--bauble-band</span>(--hue) {
+  <span class="prop">result</span>: <span class="fn">oklch</span>(<span class="val">78% 0.085</span> <span class="fn">var</span>(--hue));
+}
+<span class="sel">.bauble</span> {
+  <span class="prop">--hue</span>: <span class="fn">attr</span>(data-hue <span class="fn">type</span>(&lt;number&gt;), <span class="val">24</span>);
+  <span class="prop">--fill</span>: <span class="fn">--bauble-fill</span>(<span class="fn">var</span>(--hue));
+  <span class="prop">--band</span>: <span class="fn">--bauble-band</span>(<span class="fn">var</span>(--hue));
+}`;
+---
+
+<section class="day" id="day-4" data-trigger="--day-4" aria-labelledby="day-4-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>fourth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-4-title" class="gift">
+        <span>Four</span> <span><code>@function</code>s</span> <span>calling</span>
+      </h2>
+    </div>
+
+    <div class="stage baubles" aria-hidden="true">
+      <i data-hue="24"></i>
+      <i data-hue="78"></i>
+      <i data-hue="158"></i>
+      <i data-hue="245"></i>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Native CSS functions return reusable flat palette tokens for each
+      ornament’s matte shell and geometric band from a single hue
+      parameter.
+    </p>
+
+    <SupportBar
+      featureId="function"
+      feature="function"
+      status="limited"
+      browsers={{ chrome: '139', edge: '139', firefox: false, safari: false }}
+    />
+  </div>
+</section>

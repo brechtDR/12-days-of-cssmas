@@ -1,0 +1,193 @@
+@layer components {
+  .card {
+    --w: min(43vw, 24rem);
+    --closed: 1.15;
+    inline-size: var(--w);
+    aspect-ratio: 5 / 7;
+    display: grid;
+    transform-style: preserve-3d;
+    translate: 50% 0;
+
+    @media (width < 40rem) {
+      --closed: 1.65;
+    }
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  :where(.card-inside, .face) {
+    border-radius: 0.5rem;
+    padding: clamp(1.1rem, 4vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85em;
+    font-size: clamp(0.62rem, 1.7vw, 1rem);
+  }
+
+  .card-inside {
+    background-color: var(--paper);
+    color: var(--paper-ink);
+    justify-content: center;
+    border-radius: 0 0.5rem 0.5rem 0;
+    box-shadow:
+      0 0 0 1px oklch(22% 0.03 45 / 0.1),
+      0 24px 48px -18px oklch(5% 0.02 168 / 0.65);
+  }
+
+  .inside-lede {
+    font-size: 1.9em;
+    font-weight: 800;
+    line-height: 1.08;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
+
+    strong {
+      color: var(--red);
+      font-style: italic;
+    }
+  }
+
+  .inside-sign {
+    font-size: 1.9em;
+    color: var(--red);
+  }
+
+  .card-front {
+    display: grid;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    rotate: y -180deg;
+
+    > .face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+    }
+  }
+
+  .face-front {
+    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    color: var(--gold);
+    background-color: var(--red-deep);
+    border-radius: 0 0.5rem 0.5rem 0;
+    outline: 1.5px solid oklch(78% 0.125 82 / 0.8);
+    outline-offset: -0.75em;
+    box-shadow: 0 24px 48px -18px oklch(5% 0.02 168 / 0.65);
+
+    h1 {
+      display: grid;
+      gap: 0.35em;
+      font-size: 2.55em;
+      font-weight: 900;
+      line-height: 1.02;
+      font-variation-settings:
+        "SOFT" 100,
+        "WONK" 1;
+      color: var(--paper);
+
+      em {
+        font-weight: 400;
+        color: var(--gold);
+      }
+
+      > span:first-child {
+        font-size: 0.55em;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+    }
+  }
+
+  .edition {
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper-2);
+  }
+
+  .branch-tree {
+    position: relative;
+    inline-size: 46%;
+    display: grid;
+    justify-items: center;
+    gap: 0.36em;
+    padding-block: 1.4em 0.85em;
+
+    i {
+      display: block;
+      block-size: 0.3em;
+      inline-size: calc(10% + sibling-index() / sibling-count() * 90%);
+      border-radius: 2px;
+      background-color: var(--gold);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0.1em;
+      inline-size: 0.95em;
+      aspect-ratio: 1;
+      background-color: var(--gold);
+      clip-path: polygon(
+        50% 0%,
+        61% 39%,
+        100% 50%,
+        61% 61%,
+        50% 100%,
+        39% 61%,
+        0% 50%,
+        39% 39%
+      );
+    }
+
+    &::after {
+      content: "";
+      inline-size: 10%;
+      block-size: 0.95em;
+      background-color: var(--gold-deep);
+      border-radius: 0 0 2px 2px;
+    }
+  }
+
+  .face-back {
+    rotate: y 180deg;
+    justify-content: center;
+    background-color: var(--paper-2);
+    color: var(--paper-ink);
+    border-radius: 0.5rem 0 0 0.5rem;
+    font-size: clamp(0.6rem, 1.55vw, 0.95rem);
+    box-shadow: inset -1px 0 0 var(--paper-rule);
+
+    .eyebrow {
+      color: var(--red);
+    }
+  }
+
+  .signature {
+    margin-block-start: 0.5em;
+    font-style: italic;
+    font-size: 1.25em;
+    font-variation-settings: "WONK" 1;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    inset-block-end: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: none;
+
+    span {
+      display: inline-block;
+    }
+  }
+}

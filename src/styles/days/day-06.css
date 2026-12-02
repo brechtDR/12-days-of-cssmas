@@ -1,0 +1,223 @@
+/* Day 6: customizable <select> (appearance: base-select) */
+@layer day6 {
+  .topper {
+    grid-template-columns: auto;
+    justify-items: center;
+    gap: 0.75rem;
+
+    &:has(option[value="angel"]:checked) .topper-slot::before {
+      content: "👼";
+    }
+    &:has(option[value="bow"]:checked) .topper-slot::before {
+      content: "🎀";
+    }
+    &:has(option[value="snowflake"]:checked) .topper-slot::before {
+      content: "❄️";
+    }
+    &:has(option[value="bell"]:checked) .topper-slot::before {
+      content: "🔔";
+    }
+    &:has(option[value="owl"]:checked) .topper-slot::before {
+      content: "🦉";
+    }
+  }
+
+  .mini-tree {
+    display: grid;
+    justify-items: center;
+    margin-block-end: 0.4rem;
+  }
+
+  .topper-slot {
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-block-end: -0.55rem;
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      content: "⭐";
+    }
+  }
+
+  .mini-fir {
+    inline-size: 8.75rem;
+    aspect-ratio: 3 / 4;
+    clip-path: var(--fir);
+    background:
+      linear-gradient(to top, var(--wood) 0 10%, transparent 10%),
+      radial-gradient(circle at 40% 48%, var(--red) 0 0.28rem, transparent 0.3rem),
+      radial-gradient(circle at 62% 72%, var(--gold) 0 0.28rem, transparent 0.3rem),
+      radial-gradient(circle at 32% 78%, var(--paper) 0 0.26rem, transparent 0.28rem),
+      linear-gradient(to right, var(--pine-light) 0 50%, var(--pine) 50% 100%);
+  }
+
+  .topper-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .topper-select {
+    font: inherit;
+    font-size: 1rem;
+    min-inline-size: 15.5rem;
+    padding: 0.6rem 1rem;
+    color: var(--paper-ink);
+    background-color: var(--paper-2);
+    border: 1.5px solid var(--paper-ink);
+    border-radius: 0.85rem;
+    corner-shape: squircle;
+    cursor: pointer;
+  }
+
+  @supports (appearance: base-select) {
+    .topper-select,
+    .topper-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .topper-select {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 180ms var(--ease-out);
+
+      &:hover {
+        background-color: oklch(88% 0.03 82);
+      }
+
+      &::picker-icon {
+        content: "▾";
+        color: var(--red);
+        transition: rotate 220ms var(--ease-out);
+      }
+
+      &:open::picker-icon {
+        rotate: 180deg;
+      }
+
+      > button {
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+
+      option {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.65rem;
+        corner-shape: squircle;
+        transition: background-color 140ms var(--ease-out);
+
+        &:hover,
+        &:focus-visible {
+          background-color: var(--paper-2);
+        }
+
+        &:checked {
+          font-weight: 700;
+          background-color: var(--paper-2);
+          color: var(--paper-ink);
+        }
+
+        &::checkmark {
+          order: 1;
+          margin-inline-start: auto;
+          content: "✓";
+          color: var(--red);
+        }
+      }
+    }
+
+    .topper-select::picker(select) {
+      margin-block: 0.4rem;
+      padding: 0.4rem;
+      border: 1.5px solid var(--paper-ink);
+      border-radius: 1rem;
+      corner-shape: squircle;
+      background-color: var(--paper);
+      color: var(--paper-ink);
+      box-shadow: 0 14px 30px -12px oklch(10% 0.02 40 / 0.35);
+      overflow-x: hidden;
+      overflow-y: auto;
+      transform-origin: top center;
+      opacity: 0;
+      translate: 0 -0.35rem;
+      transition:
+        opacity 200ms var(--ease-out),
+        translate 240ms var(--ease-out),
+        display 240ms,
+        overlay 240ms;
+      transition-behavior: allow-discrete;
+    }
+
+    .topper-select:open::picker(select) {
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.35rem;
+      }
+    }
+
+    .opt-icon {
+      font-size: 1.2em;
+    }
+
+    .support-pill[data-feature="base-select"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topper-select:open option {
+      animation: chip-in 240ms var(--ease-out) both;
+      animation-delay: calc((sibling-index() - 1) * 25ms);
+    }
+
+    @supports (animation-trigger: none) {
+      :where(.mini-tree, .topper-label, .topper-select) {
+        animation: fade-up 620ms var(--ease-out) both;
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+
+      .topper-label {
+        animation-delay: 160ms;
+      }
+
+      .topper-select {
+        animation-delay: 220ms;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .topper-select::picker(select),
+    .topper-select::picker-icon {
+      transition: none;
+    }
+  }
+
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+}

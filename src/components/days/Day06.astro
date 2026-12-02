@@ -1,0 +1,58 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const snippet = `<span class="sel">select, ::picker(select)</span> {
+  <span class="prop">appearance</span>: <span class="val">base-select</span>;
+}
+<span class="sel">::picker(select)</span> {
+  <span class="prop">overflow-x</span>: <span class="val">hidden</span>;
+  <span class="prop">transform-origin</span>: <span class="val">top center</span>;
+  <span class="prop">transition</span>: <span class="val">opacity 200ms, translate 240ms, display 240ms, overlay 240ms</span>;
+  <span class="prop">transition-behavior</span>: <span class="val">allow-discrete</span>;
+}
+<span class="kw">@starting-style</span> {
+  <span class="sel">select:open::picker(select)</span> { <span class="prop">opacity</span>: <span class="val">0</span>; <span class="prop">translate</span>: <span class="val">0 -0.35rem</span>; }
+}`;
+---
+
+<section class="day" id="day-6" data-trigger="--day-6" aria-labelledby="day-6-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>sixth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-6-title" class="gift">
+        <span>Six</span> <span><code>&lt;option&gt;</code>s</span> <span>a-styling</span>
+      </h2>
+    </div>
+
+    <div class="stage topper">
+      <div class="mini-tree" aria-hidden="true">
+        <span class="topper-slot"></span>
+        <span class="mini-fir"></span>
+      </div>
+      <label class="topper-label" for="topper">Pick a tree topper</label>
+      <select id="topper" name="topper" class="topper-select">
+        <button set:html="<selectedcontent></selectedcontent>" />
+        <option value="star" selected><span class="opt-icon" aria-hidden="true">⭐</span> Star</option>
+        <option value="angel"><span class="opt-icon" aria-hidden="true">👼</span> Angel</option>
+        <option value="bow"><span class="opt-icon" aria-hidden="true">🎀</span> Bow</option>
+        <option value="snowflake"><span class="opt-icon" aria-hidden="true">❄️</span> Snowflake</option>
+        <option value="bell"><span class="opt-icon" aria-hidden="true">🔔</span> Bell</option>
+        <option value="owl"><span class="opt-icon" aria-hidden="true">🦉</span> Owl</option>
+      </select>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Fully styleable native select picker with top-layer transitions, <code>@starting-style</code> entry, and live tree-topper state via <code>:has()</code>.
+    </p>
+
+    <SupportBar
+      featureId="customizable-select"
+      feature="base-select"
+      status="limited"
+      browsers={{ chrome: '135', edge: '135', firefox: false, safari: '27' }}
+    />
+  </div>
+</section>

@@ -1,0 +1,301 @@
+/* Day 8: CSS random() snow globe with seed switcher */
+@layer day8 {
+  .globe-stage {
+    inline-size: 100%;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .snow-globe {
+    display: grid;
+    justify-items: center;
+    transform-origin: 50% 85%;
+  }
+
+  .globe-dome {
+    position: relative;
+    inline-size: clamp(13.5rem, 36cqi, 15.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #17323b;
+    box-shadow:
+      inset 0 0 0 4px oklch(100% 0 0 / 0.22),
+      0 0 0 3px var(--paper-ink),
+      0 14px 26px -14px oklch(12% 0.03 168 / 0.45);
+    overflow: hidden;
+  }
+
+  .globe-scene {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .globe-flakes {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    i {
+      --fx: calc(16% + mod(sibling-index() * 31, 68) * 1%);
+      --fy: calc(14% + mod(sibling-index() * 23, 44) * 1%);
+      --fr: calc((sibling-index() - 4.5) * 10deg);
+
+      position: absolute;
+      inset-inline-start: var(--fx);
+      inset-block-start: var(--fy);
+      inline-size: 1.25rem;
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      rotate: var(--fr);
+      scale: 1;
+      opacity: 0.9;
+      color: #ffffff;
+      transition:
+        inset-inline-start 620ms var(--ease-settle),
+        inset-block-start 620ms var(--ease-settle),
+        rotate 620ms var(--ease-settle),
+        scale 620ms var(--ease-settle),
+        opacity 620ms var(--ease-settle);
+
+      svg {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+    }
+  }
+
+  .globe-stage:has(input[value="1"]:checked) .globe-flakes i {
+    inset-inline-start: random(10%, 90%);
+    inset-block-start: random(10%, 76%);
+    rotate: random(-180deg, 180deg);
+    scale: random(0.55, 1.85);
+    opacity: random(0.5, 1);
+  }
+
+  .globe-stage:has(input[value="2"]:checked) .globe-flakes i {
+    inset-inline-start: random(12%, 88%);
+    inset-block-start: random(12%, 74%);
+    rotate: random(-180deg, 180deg);
+    scale: random(0.5, 1.9);
+    opacity: random(0.45, 1);
+  }
+
+  .globe-stage:has(input[value="3"]:checked) .globe-flakes i {
+    inset-inline-start: random(12%, 88%, 12%);
+    inset-block-start: random(12%, 72%, 12%);
+    rotate: random(-180deg, 180deg, 30deg);
+    scale: random(0.6, 1.8, 0.3);
+    opacity: random(0.55, 1, 0.15);
+  }
+
+  .globe-stage:has(input[value="4"]:checked) .globe-flakes i {
+    inset-inline-start: random(10%, 90%);
+    inset-block-start: random(10%, 76%);
+    rotate: random(--snow-seed, -180deg, 180deg);
+    scale: random(--snow-seed, 0.55, 1.85);
+    opacity: random(--snow-seed, 0.45, 1);
+  }
+
+  .globe-base {
+    position: relative;
+    z-index: 3;
+    inline-size: 10.75rem;
+    block-size: 2.75rem;
+    margin-block-start: -1.15rem;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(to right, var(--wood) 0 50%, var(--wood-dark) 50% 100%);
+    border: 2.5px solid var(--paper-ink);
+    border-radius: 0.4rem 0.4rem 0.85rem 0.85rem;
+    box-shadow: inset 0 5px 0 oklch(100% 0 0 / 0.1);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -0.35rem;
+      inset-inline: 0.65rem;
+      block-size: 0.42rem;
+      border-radius: 999px;
+      background-color: var(--gold-deep);
+      border: 2px solid var(--paper-ink);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: -0.32rem;
+      inset-inline: -0.55rem;
+      block-size: 0.5rem;
+      border-radius: 0.25rem;
+      background-color: var(--wood-dark);
+      border: 2px solid var(--paper-ink);
+    }
+  }
+
+  .globe-plaque {
+    padding: 0.12rem 0.55rem;
+    border-radius: 0.2rem;
+    background-color: var(--gold);
+    color: var(--paper-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--wood-dark);
+  }
+
+  .seed-picker {
+    display: grid;
+    justify-items: center;
+    gap: 0.55rem;
+
+    legend {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      inline-size: 100%;
+    }
+  }
+
+  .seed-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+
+    label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.25rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--paper-ink);
+      background-color: var(--paper-2);
+      color: var(--paper-ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background-color 160ms var(--ease-out),
+        color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out);
+
+      &:hover {
+        background-color: oklch(87% 0.03 82);
+      }
+
+      &:has(:checked) {
+        background-color: var(--pine);
+        border-color: var(--pine-dark);
+        color: var(--paper);
+      }
+
+      &:has(:focus-visible) {
+        outline: 3px solid var(--red);
+        outline-offset: 3px;
+      }
+    }
+
+    input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .globe-stage {
+      &:has(input[value="2"]:checked) .snow-globe,
+      &:has(input[value="4"]:checked) .snow-globe {
+        animation: globe-shake-a 480ms var(--ease-out);
+      }
+
+      &:has(input[value="3"]:checked) .snow-globe {
+        animation: globe-shake-b 480ms var(--ease-out);
+      }
+    }
+
+    @supports (animation-trigger: none) {
+      .snow-globe {
+        animation: pop-in 680ms var(--ease-out) 120ms both;
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+
+      .seed-picker {
+        animation: fade-up 580ms var(--ease-out) 240ms both;
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .globe-flakes i {
+      transition: none;
+    }
+  }
+
+  @keyframes globe-shake-a {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: -7deg;
+    }
+    45% {
+      rotate: 6deg;
+    }
+    70% {
+      rotate: -3.5deg;
+    }
+    88% {
+      rotate: 1.5deg;
+    }
+  }
+
+  @keyframes globe-shake-b {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 7deg;
+    }
+    45% {
+      rotate: -6deg;
+    }
+    70% {
+      rotate: 3.5deg;
+    }
+    88% {
+      rotate: -1.5deg;
+    }
+  }
+
+  @supports (rotate: random(0deg, 360deg)) {
+    .support-pill[data-feature="random"] {
+      background-color: oklch(93% 0.03 158);
+      color: var(--pine-dark);
+      box-shadow: inset 0 0 0 1px oklch(41% 0.09 158 / 0.35);
+
+      .support-yes {
+        display: inline;
+      }
+
+      .support-no {
+        display: none;
+      }
+    }
+  }
+}

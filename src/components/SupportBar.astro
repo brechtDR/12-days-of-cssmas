@@ -1,0 +1,75 @@
+---
+interface Props {
+  featureId: string;
+  feature: string;
+  status: 'newly' | 'limited';
+  baselineYear?: string;
+  browsers: {
+    chrome: string | false;
+    edge: string | false;
+    firefox: string | false;
+    safari: string | false;
+  };
+}
+
+const {
+  featureId,
+  feature,
+  status,
+  baselineYear = '2026',
+  browsers,
+} = Astro.props;
+
+const browserEntries = [
+  { key: 'chrome', label: 'Chrome', version: browsers.chrome },
+  { key: 'edge', label: 'Edge', version: browsers.edge },
+  { key: 'firefox', label: 'Firefox', version: browsers.firefox },
+  { key: 'safari', label: 'Safari', version: browsers.safari },
+] as const;
+---
+
+<footer class="support-bar" data-feature-id={featureId}>
+  <span class="support-pill" data-feature={feature}>
+    <span class="support-yes">Supported in this browser</span>
+    <span class="support-no">Not supported in this browser</span>
+  </span>
+  <div class="baseline-card" data-status={status}>
+    <span class="baseline-head">
+      <svg class="baseline-emblem" viewBox="0 0 36 20" aria-hidden="true">
+        <use href={`#icon-baseline-${status}`} />
+      </svg>
+      {
+        status === 'newly' ? (
+          <>
+            <strong>Baseline {baselineYear}</strong>
+            <span class="baseline-tag">Newly available</span>
+          </>
+        ) : (
+          <strong>Limited availability</strong>
+        )
+      }
+    </span>
+    <ul class="browser-list" aria-label="Browser support">
+      {
+        browserEntries.map(({ key, label, version }) => (
+          <li data-browser={key} data-ok={version ? 'true' : 'false'}>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <use href={`#icon-${key}`} />
+            </svg>
+            {version ? (
+              <>
+                <span class="visually-hidden">{label} </span>
+                <span>{version}</span>
+              </>
+            ) : (
+              <>
+                <span class="visually-hidden">{label} not supported</span>
+                <span aria-hidden="true">—</span>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

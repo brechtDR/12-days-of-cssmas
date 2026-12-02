@@ -1,0 +1,43 @@
+---
+const branches = Array.from({ length: 12 });
+---
+
+<header class="cover">
+  <div class="cover-stage">
+    <div class="card">
+      <div class="card-inside">
+        <p class="inside-lede">
+          Twelve days. Twelve gifts. <strong>Zero</strong> lines of
+          JavaScript.
+        </p>
+        <p>Scroll down to unwrap the holiday showcase.</p>
+        <p class="inside-sign" aria-hidden="true">↓</p>
+      </div>
+
+      <div class="card-front">
+        <div class="face face-front">
+          <p class="eyebrow">utilitybend presents</p>
+          <div class="branch-tree" aria-hidden="true">
+            {branches.map(() => <i />)}
+          </div>
+          <h1>
+            <span>The Twelve Days</span> <span>of <em>CSS-mas</em></span>
+          </h1>
+          <p class="edition">The 2026 edition</p>
+        </div>
+        <div class="face face-back">
+          <p class="eyebrow">Season’s Greetings,</p>
+          <p>
+            Every gift in this card is a modern CSS feature. Every animation
+            is driven or triggered by your scroll.
+          </p>
+          <p class="signature">— Brecht &amp; the cascade</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="scroll-hint" aria-hidden="true">
+      Scroll to open <span>↓</span>
+    </p>
+  </div>
+</header>

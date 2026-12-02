@@ -1,0 +1,51 @@
+@layer reset {
+  :where(
+    html,
+    body,
+    header,
+    nav,
+    main,
+    section,
+    article,
+    footer,
+    div,
+    ul,
+    ol,
+    li,
+    fieldset,
+    legend,
+    label,
+    pre,
+    code,
+    select,
+    button,
+    a,
+    span,
+    i,
+    b,
+    p,
+    h1,
+    h2
+  ) {
+    box-sizing: border-box;
+  }
+
+  :where(body, h1, h2, p, ul, ol, pre, fieldset, figure) {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  :where(ul, ol) {
+    padding: 0;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+}

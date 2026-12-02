@@ -1,0 +1,205 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      .cover {
+        block-size: 250vh;
+      }
+
+      .scroll-hint {
+        display: block;
+        animation: fade-away linear both;
+        animation-timeline: --cover;
+        animation-range: contain 0% contain 8%;
+
+        span {
+          animation: bob 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+        }
+      }
+
+      /* card-away uses forwards so center-card centers the closed card at scroll 0 */
+      .card {
+        animation:
+          center-card linear both,
+          card-away linear forwards;
+        animation-timeline: --cover, --cover;
+        animation-range:
+          contain 4% contain 42%,
+          contain 80% contain 100%;
+      }
+
+      .card-front {
+        animation: open-cover linear both;
+        animation-timeline: --cover;
+        animation-range: contain 4% contain 42%;
+      }
+
+      .page {
+        animation:
+          page-in linear both,
+          page-out linear forwards;
+        animation-timeline: view(), view();
+        animation-range:
+          entry 0% entry 45%,
+          exit 55% exit 100%;
+      }
+
+      .tracker li {
+        animation: light-up linear both;
+        animation-timeline: attr(data-day type(<custom-ident>));
+        animation-range: entry 35% entry 45%;
+      }
+    }
+
+    @supports (animation-trigger: none) {
+      :where(.on-the, .snippet, .note) {
+        animation: fade-up 650ms var(--ease-out) both;
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+
+      .snippet {
+        animation-delay: 180ms;
+      }
+
+      .note {
+        animation-delay: 280ms;
+      }
+
+      .gift > span {
+        animation: word-in 680ms var(--ease-out) both;
+        animation-delay: calc(60ms + sibling-index() * 75ms);
+        animation-trigger: var(--trig) play-forwards play-backwards;
+      }
+
+      .finale-count .count {
+        animation: count-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-trigger: var(--trig) play-once;
+      }
+
+      .finale-sign {
+        animation: fade-up 700ms var(--ease-out) 1s both;
+        animation-trigger: var(--trig) play-once;
+      }
+
+      .finale-wish span {
+        animation: word-in 700ms var(--ease-out) both;
+        animation-delay: calc(450ms + sibling-index() * 90ms);
+        animation-trigger: var(--trig) play-once;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(.support-pill, .baseline-card, .tracker a, .seed-options label, .stones label) {
+      border: 1px solid ButtonText;
+    }
+
+    @container style(--lit: 1) {
+      .tracker a {
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+
+  @keyframes bob {
+    50% {
+      translate: 0 0.28rem;
+    }
+  }
+
+  @keyframes fade-away {
+    to {
+      opacity: 0;
+      translate: 0 -0.85rem;
+    }
+  }
+
+  @keyframes center-card {
+    from {
+      translate: 0 0;
+      scale: var(--closed);
+    }
+    to {
+      translate: 50% 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes card-away {
+    from {
+      translate: 50% 0;
+      scale: 1;
+      opacity: 1;
+    }
+    to {
+      translate: 50% -6%;
+      scale: 0.92;
+      opacity: 0;
+    }
+  }
+
+  @keyframes open-cover {
+    from {
+      rotate: y 0deg;
+    }
+    to {
+      rotate: y -180deg;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 5vh;
+      scale: 0.97;
+    }
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0.35;
+      scale: 0.985;
+      translate: 0 -2vh;
+    }
+  }
+
+  @keyframes light-up {
+    to {
+      --lit: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.86;
+      translate: 0 8px;
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes count-up {
+    from {
+      --count: 0;
+    }
+    to {
+      --count: 12;
+    }
+  }
+}

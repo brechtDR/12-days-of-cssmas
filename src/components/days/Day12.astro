@@ -1,0 +1,56 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const drums = Array.from({ length: 12 });
+
+const snippet = `<span class="sel">.drum-circle i</span> {
+  <span class="prop">--angle</span>: <span class="fn">calc</span>(<span class="val">360deg</span> / <span class="fn">sibling-count</span>() * <span class="fn">sibling-index</span>() - <span class="val">90deg</span>);
+  <span class="prop">translate</span>:
+    <span class="fn">calc</span>(<span class="fn">cos</span>(<span class="fn">var</span>(--angle)) * <span class="val">38cqi</span> - <span class="val">50%</span>)
+    <span class="fn">calc</span>(<span class="fn">sin</span>(<span class="fn">var</span>(--angle)) * <span class="val">38cqi</span> - <span class="val">50%</span>);
+  <span class="prop">animation-delay</span>: <span class="fn">calc</span>(<span class="fn">sibling-index</span>() / <span class="fn">sibling-count</span>() * <span class="val">1.2s</span>);
+}`;
+---
+
+<section class="day" id="day-12" data-trigger="--day-12" aria-labelledby="day-12-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>twelfth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-12-title" class="gift">
+        <span>Twelve</span> <span><code>sibling-count()</code>s</span> <span>drumming</span>
+      </h2>
+    </div>
+
+    <div class="stage drums" aria-hidden="true">
+      <div class="drum-ring"></div>
+      <div class="drum-circle">
+        {
+          drums.map(() => (
+            <i>
+              <svg viewBox="0 0 48 48">
+                <use href="#icon-drum" />
+              </svg>
+            </i>
+          ))
+        }
+      </div>
+      <b>12</b>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Self-balancing radial drum circle computed automatically via CSS
+      trigonometry and <code>sibling-count()</code>—add or remove items
+      and the ring re-spaces itself.
+    </p>
+
+    <SupportBar
+      featureId="sibling-count"
+      feature="sibling-count"
+      status="newly"
+      browsers={{ chrome: '138', edge: '138', firefox: '154', safari: '26.2' }}
+    />
+  </div>
+</section>

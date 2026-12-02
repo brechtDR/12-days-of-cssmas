@@ -1,0 +1,58 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const stones = Array.from({ length: 10 }, (_, i) => i + 1);
+
+const snippet = `<span class="sel">.stones label:has(:checked)</span> {
+  <span class="prop">anchor-name</span>: <span class="val">--stone</span>;
+}
+<span class="sel">.lord</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">position-anchor</span>: <span class="val">--stone</span>;
+  <span class="prop">inset-inline-start</span>: <span class="fn">anchor</span>(center);
+  <span class="prop">inset-block-end</span>: <span class="fn">anchor</span>(top);
+  <span class="prop">transition</span>: <span class="val">inset-inline-start 480ms, inset-block-end 480ms</span> <span class="fn">var</span>(--spring);
+}`;
+---
+
+<section class="day" id="day-10" data-trigger="--day-10" aria-labelledby="day-10-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>tenth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-10-title" class="gift">
+        <span>Ten</span> <span>anchors</span> <span>a-leaping</span>
+      </h2>
+    </div>
+
+    <fieldset class="stage leap">
+      <legend>Click any stepping stone</legend>
+      <div class="stones">
+        {
+          stones.map((n) => (
+            <label>
+              <input type="radio" name="stone" checked={n === 1} />
+              <span class="visually-hidden">Stepping stone </span>
+              <span>{n}</span>
+            </label>
+          ))
+        }
+      </div>
+      <span class="lord" aria-hidden="true">👑</span>
+    </fieldset>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Dynamic anchor re-binding moves <code>--stone</code> to whichever
+      radio stone is checked while the crown leaps smoothly between them.
+    </p>
+
+    <SupportBar
+      featureId="anchor-positioning"
+      feature="anchor"
+      status="limited"
+      browsers={{ chrome: '157', edge: '157', firefox: false, safari: '27' }}
+    />
+  </div>
+</section>

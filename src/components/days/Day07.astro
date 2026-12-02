@@ -1,0 +1,54 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const presents = [
+  { shape: 'round', label: 'round' },
+  { shape: 'squircle', label: 'squircle' },
+  { shape: 'scoop', label: 'scoop' },
+  { shape: 'bevel', label: 'bevel' },
+  { shape: 'notch', label: 'notch' },
+  { shape: 'superellipse(-0.6)', label: 'superellipse' },
+  { shape: 'square', label: 'square' },
+];
+
+const snippet = `<span class="sel">.presents li</span> {
+  <span class="prop">border-radius</span>: <span class="val">38%</span>;
+  <span class="prop">corner-shape</span>: <span class="fn">attr</span>(data-shape <span class="fn">type</span>(*), <span class="val">round</span>);
+}
+<span class="cm">/* Same 38% radius → distinct squircle, scoop, bevel &amp; notch */</span>`;
+---
+
+<section class="day" id="day-7" data-trigger="--day-7" aria-labelledby="day-7-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>seventh</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-7-title" class="gift">
+        <span>Seven</span> <span><code>corner-shape</code>s</span> <span>a-scooping</span>
+      </h2>
+    </div>
+
+    <ul class="stage presents" aria-label="Seven corner shapes">
+      {
+        presents.map(({ shape, label }) => (
+          <li data-shape={shape}>
+            <span>{label}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Decoupling corner radius from corner profile geometry — seven distinct gift silhouettes all sharing the exact same <code>38%</code> radius.
+    </p>
+
+    <SupportBar
+      featureId="corner-shape"
+      feature="corner-shape"
+      status="limited"
+      browsers={{ chrome: '139', edge: '139', firefox: false, safari: false }}
+    />
+  </div>
+</section>

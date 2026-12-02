@@ -1,0 +1,11 @@
+@function --bauble-fill(--hue) {
+  result: oklch(50% 0.14 var(--hue));
+}
+
+@function --bauble-band(--hue) {
+  result: oklch(78% 0.085 var(--hue));
+}
+
+@function --stagger(--step, --offset: 0ms) {
+  result: calc(var(--offset) + sibling-index() * var(--step));
+}

@@ -1,0 +1,101 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const flakes = Array.from({ length: 8 });
+
+const snippet = `<span class="sel">.globe-flakes i</span> {
+  <span class="cm">/* Independent per-flake coordinates across the dome */</span>
+  <span class="prop">inset-inline-start</span>: <span class="fn">random</span>(<span class="val">10%, 90%</span>);
+  <span class="prop">inset-block-start</span>: <span class="fn">random</span>(<span class="val">10%, 76%</span>);
+  <span class="prop">rotate</span>: <span class="fn">random</span>(<span class="val">-180deg, 180deg</span>);
+  <span class="cm">/* Shared seed ties scale &amp; depth opacity together */</span>
+  <span class="prop">scale</span>: <span class="fn">random</span>(--snow-seed, <span class="val">0.55, 1.85</span>);
+  <span class="prop">opacity</span>: <span class="fn">random</span>(--snow-seed, <span class="val">0.45, 1</span>);
+}`;
+---
+
+<section class="day" id="day-8" data-trigger="--day-8" aria-labelledby="day-8-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>eighth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-8-title" class="gift">
+        <span>Eight</span> <span><code>random()</code>s</span> <span>a-shaking</span>
+      </h2>
+    </div>
+
+    <div class="stage globe-stage">
+      <div class="snow-globe" aria-hidden="true">
+        <div class="globe-dome">
+          <svg class="globe-scene" viewBox="0 0 240 240" focusable="false">
+            <circle cx="176" cy="56" r="14" fill="#f2d58a" />
+            <circle cx="182" cy="52" r="12" fill="#17323b" />
+            <path d="M0 166 L52 122 L96 154 L152 114 L214 152 L240 138 L240 240 L0 240 Z" fill="#214652" />
+            <polygon points="48,116 68,166 28,166" fill="#255444" />
+            <polygon points="48,116 68,166 48,166" fill="#1b3e32" />
+            <polygon points="190,110 212,166 168,166" fill="#2d6651" />
+            <polygon points="190,110 212,166 190,166" fill="#204a3b" />
+            <rect x="136" y="106" width="12" height="24" fill="#6b3b2a" />
+            <circle cx="142" cy="96" r="4.5" fill="#e6ecea" opacity="0.7" />
+            <circle cx="148" cy="87" r="6" fill="#e6ecea" opacity="0.5" />
+            <rect x="82" y="132" width="76" height="44" fill="#a8322d" />
+            <rect x="120" y="132" width="38" height="44" fill="#852521" />
+            <polygon points="72,134 120,100 168,134" fill="#f7f3ea" />
+            <polygon points="78,134 120,105 162,134" fill="#4a2820" />
+            <polygon points="72,134 120,100 168,134 162,134 120,105 78,134" fill="#f7f3ea" />
+            <rect x="92" y="144" width="14" height="14" rx="1.5" fill="#f4cb69" />
+            <rect x="134" y="144" width="14" height="14" rx="1.5" fill="#f4cb69" />
+            <path d="M99 144v14M92 151h14M141 144v14M134 151h14" stroke="#6b3b2a" stroke-width="1.5" />
+            <rect x="113" y="148" width="14" height="26" rx="7" fill="#4a2820" />
+            <circle cx="123" cy="161" r="1.6" fill="#f4cb69" />
+            <path d="M0 174 Q64 158 124 170 T240 168 L240 240 L0 240 Z" fill="#f7f3ea" />
+            <path d="M0 184 Q90 172 168 184 T240 182 L240 240 L0 240 Z" fill="#eae3d4" />
+            <path d="M44 96 A 84 84 0 0 1 114 34" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.34" />
+            <circle cx="38" cy="112" r="3.5" fill="#ffffff" opacity="0.34" />
+          </svg>
+
+          <div class="globe-flakes">
+            {
+              flakes.map(() => (
+                <i>
+                  <svg viewBox="0 0 32 32">
+                    <use href="#icon-snowflake" />
+                  </svg>
+                </i>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="globe-base">
+          <span class="globe-plaque">CSS · 2026</span>
+        </div>
+      </div>
+
+      <fieldset class="seed-picker">
+        <legend>Shake with a random seed</legend>
+        <div class="seed-options">
+          <label><input type="radio" name="globe-seed" value="1" checked /><span>Seed 1</span></label>
+          <label><input type="radio" name="globe-seed" value="2" /><span>Seed 2</span></label>
+          <label><input type="radio" name="globe-seed" value="3" /><span>Stepped</span></label>
+          <label><input type="radio" name="globe-seed" value="4" /><span>Synced</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Native CSS <code>random()</code> scatters eight snow crystals inside
+      the globe with independent, stepped, and shared-seed modes—click a
+      seed to shake it with zero JS.
+    </p>
+
+    <SupportBar
+      featureId="random-function"
+      feature="random"
+      status="limited"
+      browsers={{ chrome: '156', edge: '156', firefox: '161', safari: false }}
+    />
+  </div>
+</section>

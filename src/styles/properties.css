@@ -1,0 +1,23 @@
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --lit {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 12;
+}
+
+@property --idx {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}

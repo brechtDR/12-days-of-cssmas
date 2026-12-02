@@ -1,0 +1,52 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const boxes = Array.from({ length: 6 });
+
+const snippet = `<span class="sel">.gift-boxes i</span> {
+  <span class="prop">--t</span>: <span class="fn">calc</span>(<span class="fn">sibling-index</span>() / <span class="fn">sibling-count</span>());
+  <span class="prop">inline-size</span>: <span class="fn">calc</span>(<span class="val">34%</span> + <span class="fn">var</span>(--t) * <span class="val">66%</span>);
+  <span class="prop">--nudge</span>: <span class="fn">calc</span>((<span class="fn">mod</span>(<span class="fn">sibling-index</span>(), <span class="val">2</span>) * <span class="val">2</span> - <span class="val">1</span>) * <span class="val">6px</span>);
+  <span class="cm">/* Stack from the bottom present up to the bow */</span>
+  <span class="prop">animation-delay</span>: <span class="fn">calc</span>(
+    (<span class="fn">sibling-count</span>() - <span class="fn">sibling-index</span>()) * <span class="val">85ms</span>
+  );
+}`;
+---
+
+<section class="day" id="day-1" data-trigger="--day-1" aria-labelledby="day-1-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>first</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-1-title" class="gift">
+        <span>A</span> <span><code>sibling-index()</code></span> <span>gift</span> <span>stack</span>
+      </h2>
+    </div>
+
+    <div class="stage stack-stage" aria-hidden="true">
+      <div class="gift-stack">
+        <svg class="stack-bow" viewBox="0 0 64 32" focusable="false">
+          <use href="#icon-bow" />
+        </svg>
+        <div class="gift-boxes">
+          {boxes.map(() => <i />)}
+        </div>
+        <div class="stack-shadow"></div>
+      </div>
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Six lidded holiday presents sized into a balanced pyramid, nudged playfully off-center, and stacked from the floor up with zero <code>:nth-child()</code> math.
+    </p>
+
+    <SupportBar
+      featureId="sibling-count"
+      feature="sibling-index"
+      status="newly"
+      browsers={{ chrome: '138', edge: '138', firefox: '154', safari: '26.2' }}
+    />
+  </div>
+</section>

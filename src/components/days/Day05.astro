@@ -1,0 +1,56 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const stars = [1, 2, 3, 4, 5];
+
+const snippet = `<span class="sel">.stars-constellation i</span> {
+  <span class="prop">--star</span>: <span class="fn">attr</span>(data-star <span class="fn">type</span>(&lt;custom-ident&gt;));
+  <span class="prop">timeline-trigger</span>: <span class="fn">var</span>(--star) <span class="fn">view</span>()
+    <span class="val">contain</span> <span class="fn">calc</span>(<span class="val">5%</span> + <span class="fn">sibling-index</span>() * <span class="val">8%</span>) <span class="val">exit 100%</span>;
+  <span class="prop">animation</span>: <span class="val">star-bloom 620ms</span> <span class="fn">var</span>(--spring) <span class="val">both</span>;
+  <span class="prop">animation-trigger</span>: <span class="fn">var</span>(--star) <span class="val">play-forwards play-backwards</span>;
+}`;
+---
+
+<section class="day day-golden" id="day-5" data-trigger="--day-5" aria-labelledby="day-5-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>fifth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-5-title" class="gift">
+        <span>Fi-i-ive</span> <span>scroll</span> <span>trig-gers!</span>
+      </h2>
+    </div>
+
+    <div class="stage stars-constellation" aria-hidden="true">
+      <svg class="constellation-web" viewBox="0 0 200 200" focusable="false">
+        <circle cx="100" cy="100" r="70" />
+        <polygon points="100,30 166.6,78.4 141.1,156.6 58.9,156.6 33.4,78.4" />
+      </svg>
+      {
+        stars.map((n) => (
+          <i data-star={`--star-${n}`}>
+            <svg viewBox="0 0 64 64" focusable="false">
+              <use href="#icon-star-8" />
+            </svg>
+          </i>
+        ))
+      }
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Five faceted brass Bethlehem stars arranged on a celestial pentagon.
+      Each star fires its own time-based entrance on its own scroll
+      threshold.
+    </p>
+
+    <SupportBar
+      featureId="scroll-triggered-animations"
+      feature="scroll-trigger"
+      status="limited"
+      browsers={{ chrome: '146', edge: '146', firefox: false, safari: false }}
+    />
+  </div>
+</section>

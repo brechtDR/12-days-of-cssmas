@@ -1,0 +1,60 @@
+---
+import SupportBar from '../SupportBar.astro';
+
+const dancers = [
+  { size: '2.4rem', hue: '210', spin: '0deg', speed: '2.4s', glyph: '❄' },
+  { size: '3.6rem', hue: '78', spin: '30deg', speed: '3.1s', glyph: '❅' },
+  { size: '2rem', hue: '24', spin: '-20deg', speed: '1.9s', glyph: '❆' },
+  { size: '4.2rem', hue: '158', spin: '10deg', speed: '3.6s', glyph: '❄' },
+  { size: '2.8rem', hue: '255', spin: '45deg', speed: '2.2s', glyph: '❅' },
+  { size: '3.2rem', hue: '62', spin: '-35deg', speed: '2.8s', glyph: '❆' },
+  { size: '2.2rem', hue: '195', spin: '15deg', speed: '2s', glyph: '❄' },
+  { size: '3.8rem', hue: '16', spin: '-10deg', speed: '3.3s', glyph: '❅' },
+  { size: '2.6rem', hue: '140', spin: '25deg', speed: '2.6s', glyph: '❆' },
+];
+
+const snippet = `<span class="sel">.dancers i</span> {
+  <span class="prop">--hue</span>: <span class="fn">attr</span>(data-hue <span class="fn">type</span>(&lt;number&gt;), <span class="val">210</span>);
+  <span class="prop">--spin</span>: <span class="fn">attr</span>(data-spin <span class="fn">type</span>(&lt;angle&gt;), <span class="val">0deg</span>);
+  <span class="prop">font-size</span>: <span class="fn">attr</span>(data-size <span class="fn">type</span>(&lt;length&gt;), <span class="val">2.5rem</span>);
+  <span class="prop">color</span>: <span class="fn">oklch</span>(<span class="val">46% 0.13</span> <span class="fn">var</span>(--hue));
+  <span class="prop">animation-duration</span>: <span class="fn">attr</span>(data-speed <span class="fn">type</span>(&lt;time&gt;), <span class="val">2.4s</span>);
+}`;
+---
+
+<section class="day" id="day-9" data-trigger="--day-9" aria-labelledby="day-9-title">
+  <div class="page">
+    <div class="verse">
+      <p class="on-the">
+        On the <em>ninth</em> day of CSS-mas, my browser gave to me
+      </p>
+      <h2 id="day-9-title" class="gift">
+        <span>Nine</span> <span><code>attr()</code>s</span> <span>a-dancing</span>
+      </h2>
+    </div>
+
+    <div class="stage dancers" aria-hidden="true">
+      {
+        dancers.map(({ size, hue, spin, speed, glyph }) => (
+          <i data-size={size} data-hue={hue} data-spin={spin} data-speed={speed}>
+            {glyph}
+          </i>
+        ))
+      }
+    </div>
+
+    <pre class="snippet"><code set:html={snippet} /></pre>
+    <p class="note">
+      Typed CSS <code>attr()</code> parses lengths, numbers, angles, and
+      durations straight from HTML data attributes with built-in
+      fallbacks.
+    </p>
+
+    <SupportBar
+      featureId="attr"
+      feature="attr"
+      status="limited"
+      browsers={{ chrome: '133', edge: '133', firefox: '155', safari: false }}
+    />
+  </div>
+</section>
