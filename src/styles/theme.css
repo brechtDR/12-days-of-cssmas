@@ -4,9 +4,32 @@
     interpolate-size: allow-keywords;
 
     --ink: oklch(20% 0.036 168);
-    --ink-code: oklch(17.5% 0.028 166);
-    --ink-border: oklch(30% 0.038 166);
     --paper: oklch(96% 0.015 84);
+
+    /* utilitybend dark code theme */
+    --prism-text: #eee;
+    --prism-bg: #0e0c16;
+    --prism-punctuation: linen;
+    --prism-blue: #80cbc4;
+    --prism-purple-light: #c792ea;
+    --prism-css-color: #fd9170;
+    --prism-purple-on-dark: #ff00d6;
+    --prism-green: #a5e844;
+    --prism-yellow: #ffcb6b;
+    --prism-comment: #888;
+    --prism-chrome-bg: #ffffff0a;
+    --prism-chrome-divider: #ffffff1f;
+
+    @media (dynamic-range: high) {
+      @supports (color: color(display-p3 0 0 0)) {
+        --prism-blue: color(display-p3 0.61 0.99 1);
+        --prism-purple-light: color(display-p3 0.79 0.56 1);
+        --prism-css-color: color(display-p3 0.99 0.62 0.49);
+        --prism-purple-on-dark: color(display-p3 0.98 0 0.83);
+        --prism-green: color(display-p3 0.65 0.98 0.1);
+        --prism-yellow: color(display-p3 1 0.77 0.3);
+      }
+    }
     --paper-2: oklch(91.5% 0.02 82);
     --paper-rule: oklch(84% 0.022 78);
     --paper-ink: oklch(22% 0.022 40);

@@ -43,42 +43,67 @@
   .snippet {
     grid-area: snippet;
     align-self: start;
-    overflow-x: auto;
-    padding: 1.15rem 1.35rem;
+    position: relative;
+    min-inline-size: 0;
+    inline-size: 100%;
+    overflow: clip;
+    padding: 2.35em 0 0;
     font-size: clamp(0.71rem, 1.35cqi, 0.81rem);
     line-height: 1.65;
     tab-size: 2;
-    color: oklch(91% 0.018 84);
-    background-color: var(--ink-code);
-    border-radius: 0.95rem;
-    corner-shape: squircle;
+    color: var(--prism-punctuation);
+    background-color: var(--prism-bg);
+    border-radius: 14px 14px 14px 3px;
     box-shadow:
-      inset 0 0 0 1px var(--ink-border),
-      0 8px 20px -12px oklch(8% 0.02 168 / 0.45);
-    scrollbar-width: thin;
+      0 2px 8px #0003,
+      0 4px 16px #0000001f;
+
+    &::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 1.7em;
+      border-block-end: 1px solid var(--prism-chrome-divider);
+      background:
+        radial-gradient(circle at 1em 50%, #ff5f57 0.22em, transparent 0.24em),
+        radial-gradient(circle at 1.9em 50%, #febc2e 0.22em, transparent 0.24em),
+        radial-gradient(circle at 2.8em 50%, #28c840 0.22em, transparent 0.24em),
+        linear-gradient(180deg, #ffffff1a, #0000003d),
+        var(--prism-chrome-bg);
+    }
+
+    code {
+      display: block;
+      overflow-x: auto;
+      padding: 0 1.25em 1.15em;
+      scrollbar-width: thin;
+      scrollbar-color: oklch(72% 0.08 82 / 0.35) transparent;
+    }
 
     .sel {
-      color: oklch(83% 0.11 82);
+      color: var(--prism-purple-on-dark);
     }
 
     .prop {
-      color: oklch(81% 0.078 162);
+      color: var(--prism-blue);
     }
 
     .fn {
-      color: oklch(78% 0.125 25);
+      color: var(--prism-purple-light);
     }
 
     .val {
-      color: oklch(94% 0.02 85);
+      color: var(--prism-css-color);
     }
 
     .kw {
-      color: oklch(80% 0.085 255);
+      color: var(--prism-purple-light);
     }
 
     .cm {
-      color: oklch(64% 0.03 165);
+      color: var(--prism-comment);
       font-style: italic;
     }
   }
