@@ -48,6 +48,23 @@
         animation-timeline: attr(data-day type(<custom-ident>));
         animation-range: entry 35% entry 45%;
       }
+
+      @supports not (font-size: attr(data-size type(<length>), 1rem)) {
+        .tracker li {
+          &[data-day="--day-1"] { animation-timeline: --day-1; }
+          &[data-day="--day-2"] { animation-timeline: --day-2; }
+          &[data-day="--day-3"] { animation-timeline: --day-3; }
+          &[data-day="--day-4"] { animation-timeline: --day-4; }
+          &[data-day="--day-5"] { animation-timeline: --day-5; }
+          &[data-day="--day-6"] { animation-timeline: --day-6; }
+          &[data-day="--day-7"] { animation-timeline: --day-7; }
+          &[data-day="--day-8"] { animation-timeline: --day-8; }
+          &[data-day="--day-9"] { animation-timeline: --day-9; }
+          &[data-day="--day-10"] { animation-timeline: --day-10; }
+          &[data-day="--day-11"] { animation-timeline: --day-11; }
+          &[data-day="--day-12"] { animation-timeline: --day-12; }
+        }
+      }
     }
 
     @supports (animation-trigger: none) {

@@ -1,6 +1,7 @@
 /* Day 8: CSS random() snow globe with seed switcher */
 @layer day8 {
   .globe-stage {
+    container: globe / inline-size;
     inline-size: 100%;
     display: grid;
     justify-items: center;
@@ -15,7 +16,7 @@
 
   .globe-dome {
     position: relative;
-    inline-size: clamp(13.5rem, 36cqi, 15.5rem);
+    inline-size: clamp(11.5rem, 68cqi, 15.5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     background-color: #17323b;
@@ -39,9 +40,10 @@
     pointer-events: none;
 
     i {
-      --fx: calc(16% + mod(sibling-index() * 31, 68) * 1%);
-      --fy: calc(14% + mod(sibling-index() * 23, 44) * 1%);
-      --fr: calc((sibling-index() - 4.5) * 10deg);
+      --fi: sibling-index();
+      --fx: calc(16% + mod(var(--fi) * 31, 68) * 1%);
+      --fy: calc(14% + mod(var(--fi) * 23, 44) * 1%);
+      --fr: calc((var(--fi) - 4.5) * 10deg);
 
       position: absolute;
       inset-inline-start: var(--fx);
@@ -174,6 +176,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       min-block-size: 2.25rem;
       padding: 0.45rem 0.9rem;
       border-radius: 999px;
@@ -214,20 +217,35 @@
     }
   }
 
+  @container globe (width < 24rem) {
+    .seed-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: min(100%, 16rem);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .globe-stage {
-      &:has(input[value="2"]:checked) .snow-globe,
-      &:has(input[value="4"]:checked) .snow-globe {
-        animation: globe-shake-a 480ms var(--ease-out);
+      &:has(input[value="1"]:checked) .snow-globe {
+        animation: globe-shake-1 480ms var(--ease-out);
+      }
+
+      &:has(input[value="2"]:checked) .snow-globe {
+        animation: globe-shake-2 480ms var(--ease-out);
       }
 
       &:has(input[value="3"]:checked) .snow-globe {
-        animation: globe-shake-b 480ms var(--ease-out);
+        animation: globe-shake-3 480ms var(--ease-out);
+      }
+
+      &:has(input[value="4"]:checked) .snow-globe {
+        animation: globe-shake-4 480ms var(--ease-out);
       }
     }
 
     @supports (animation-trigger: none) {
-      .snow-globe {
+      .globe-wrap {
         animation: pop-in 680ms var(--ease-out) 120ms both;
         animation-trigger: var(--trig) play-forwards play-backwards;
       }
@@ -245,7 +263,26 @@
     }
   }
 
-  @keyframes globe-shake-a {
+  @keyframes globe-shake-1 {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 7deg;
+    }
+    45% {
+      rotate: -6deg;
+    }
+    70% {
+      rotate: 3.5deg;
+    }
+    88% {
+      rotate: -1.5deg;
+    }
+  }
+
+  @keyframes globe-shake-2 {
     0%,
     100% {
       rotate: 0deg;
@@ -264,7 +301,7 @@
     }
   }
 
-  @keyframes globe-shake-b {
+  @keyframes globe-shake-3 {
     0%,
     100% {
       rotate: 0deg;
@@ -280,6 +317,64 @@
     }
     88% {
       rotate: -1.5deg;
+    }
+  }
+
+  @keyframes globe-shake-4 {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: -7deg;
+    }
+    45% {
+      rotate: 6deg;
+    }
+    70% {
+      rotate: -3.5deg;
+    }
+    88% {
+      rotate: 1.5deg;
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .globe-flakes i {
+      &:nth-child(1) { --fi: 1; }
+      &:nth-child(2) { --fi: 2; }
+      &:nth-child(3) { --fi: 3; }
+      &:nth-child(4) { --fi: 4; }
+      &:nth-child(5) { --fi: 5; }
+      &:nth-child(6) { --fi: 6; }
+      &:nth-child(7) { --fi: 7; }
+      &:nth-child(8) { --fi: 8; }
+    }
+  }
+
+  @supports not (rotate: random(0deg, 360deg)) {
+    .globe-stage:has(input[value="2"]:checked) .globe-flakes i {
+      inset-inline-start: calc(14% + mod(var(--fi) * 43 + 17, 72) * 1%);
+      inset-block-start: calc(12% + mod(var(--fi) * 29 + 11, 56) * 1%);
+      rotate: calc((var(--fi) - 3) * 34deg);
+      scale: calc(0.75 + mod(var(--fi) * 3, 5) * 0.16);
+      opacity: calc(0.6 + mod(var(--fi) * 2, 4) * 0.12);
+    }
+
+    .globe-stage:has(input[value="3"]:checked) .globe-flakes i {
+      inset-inline-start: calc(12% + mod(var(--fi) * 2, 6) * 14%);
+      inset-block-start: calc(14% + mod(var(--fi) * 3, 5) * 13%);
+      rotate: calc(mod(var(--fi), 6) * 30deg);
+      scale: calc(0.7 + mod(var(--fi), 3) * 0.3);
+      opacity: calc(0.65 + mod(var(--fi), 3) * 0.15);
+    }
+
+    .globe-stage:has(input[value="4"]:checked) .globe-flakes i {
+      inset-inline-start: calc(16% + mod(var(--fi) * 53 + 9, 68) * 1%);
+      inset-block-start: calc(16% + mod(var(--fi) * 37 + 5, 52) * 1%);
+      rotate: calc((var(--fi) - 5) * -28deg);
+      scale: calc(0.7 + mod(var(--fi), 4) * 0.25);
+      opacity: calc(0.55 + mod(var(--fi), 4) * 0.15);
     }
   }
 

@@ -1,6 +1,6 @@
 @layer components {
   .card {
-    --w: min(43vw, 24rem);
+    --w: min(44cqi, 24rem);
     --closed: 1.15;
     inline-size: var(--w);
     aspect-ratio: 5 / 7;
@@ -8,22 +8,32 @@
     transform-style: preserve-3d;
     translate: 50% 0;
 
-    @media (width < 40rem) {
-      --closed: 1.65;
-    }
-
     > * {
       grid-area: 1 / 1;
     }
   }
 
+  @container cover (width < 40rem) {
+    .card {
+      --closed: 1.65;
+    }
+
+    .face-front h1 {
+      font-size: 2.15em;
+    }
+  }
+
   :where(.card-inside, .face) {
     border-radius: 0.5rem;
-    padding: clamp(1.1rem, 4vw, 2.25rem);
+    padding: clamp(0.85rem, 3.8cqi, 2.25rem);
     display: flex;
     flex-direction: column;
     gap: 0.85em;
-    font-size: clamp(0.62rem, 1.7vw, 1rem);
+    font-size: clamp(0.58rem, 1.8cqi, 1rem);
+
+    .eyebrow {
+      font-size: 0.72em;
+    }
   }
 
   .card-inside {
@@ -93,6 +103,7 @@
       em {
         font-weight: 400;
         color: var(--gold);
+        white-space: nowrap;
       }
 
       > span:first-child {
@@ -125,6 +136,25 @@
       inline-size: calc(10% + sibling-index() / sibling-count() * 90%);
       border-radius: 2px;
       background-color: var(--gold);
+    }
+
+    @supports not (z-index: sibling-index()) {
+      i {
+        inline-size: calc(10% + var(--b, 6) / 12 * 90%);
+
+        &:nth-child(1) { --b: 1; }
+        &:nth-child(2) { --b: 2; }
+        &:nth-child(3) { --b: 3; }
+        &:nth-child(4) { --b: 4; }
+        &:nth-child(5) { --b: 5; }
+        &:nth-child(6) { --b: 6; }
+        &:nth-child(7) { --b: 7; }
+        &:nth-child(8) { --b: 8; }
+        &:nth-child(9) { --b: 9; }
+        &:nth-child(10) { --b: 10; }
+        &:nth-child(11) { --b: 11; }
+        &:nth-child(12) { --b: 12; }
+      }
     }
 
     &::before {
@@ -161,12 +191,8 @@
     background-color: var(--paper-2);
     color: var(--paper-ink);
     border-radius: 0.5rem 0 0 0.5rem;
-    font-size: clamp(0.6rem, 1.55vw, 0.95rem);
+    font-size: clamp(0.56rem, 1.6cqi, 0.95rem);
     box-shadow: inset -1px 0 0 var(--paper-rule);
-
-    .eyebrow {
-      color: var(--red);
-    }
   }
 
   .signature {

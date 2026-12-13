@@ -1,6 +1,7 @@
 /* Day 11: scroll-driven animations (view-timeline + animation-range) */
 @layer day11 {
   .regiment {
+    container: regiment / inline-size;
     view-timeline: --regiment;
     inline-size: 100%;
     padding-block: 0.5rem;
@@ -21,7 +22,7 @@
     --tunic: #a8322d;
     --tunic-dark: #82221e;
     --plume: #c83e37;
-    inline-size: clamp(3.3rem, 11cqi, 4.15rem);
+    inline-size: clamp(2.55rem, 15cqi, 4.15rem);
     flex-shrink: 0;
 
     &:nth-child(3n + 2) {
@@ -70,6 +71,18 @@
           cover calc(48% + (var(--idx) - 1) * 4%);
       }
     }
+
+    @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+      .nutcracker .nc-head {
+        animation: head-bob 3.2s var(--ease-out) infinite;
+        animation-delay: calc((var(--idx) - 1) * 120ms);
+      }
+
+      .nutcracker .nc-jaw {
+        animation: jaw-clack 3.2s var(--ease-out) infinite;
+        animation-delay: calc((var(--idx) - 1) * 120ms);
+      }
+    }
   }
 
   @keyframes head-bob {
@@ -105,6 +118,22 @@
     }
     74% {
       translate: 0 5px;
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .nutcracker {
+      &:nth-child(1) { --idx: 1; }
+      &:nth-child(2) { --idx: 2; }
+      &:nth-child(3) { --idx: 3; }
+      &:nth-child(4) { --idx: 4; }
+      &:nth-child(5) { --idx: 5; }
+      &:nth-child(6) { --idx: 6; }
+      &:nth-child(7) { --idx: 7; }
+      &:nth-child(8) { --idx: 8; }
+      &:nth-child(9) { --idx: 9; }
+      &:nth-child(10) { --idx: 10; }
+      &:nth-child(11) { --idx: 11; }
     }
   }
 

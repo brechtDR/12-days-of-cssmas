@@ -1,24 +1,28 @@
 /* Day 4: native CSS @function */
 @layer day4 {
   .baubles {
+    container: baubles / inline-size;
+    inline-size: 100%;
+    max-inline-size: 26rem;
     display: flex;
     align-items: start;
     justify-content: center;
-    gap: clamp(0.85rem, 3cqi, 1.85rem);
+    gap: clamp(0.55rem, 4.5cqi, 1.85rem);
     padding-block-start: 0.5rem;
     border-block-start: 5px solid var(--wood);
     border-radius: 2px;
-    min-block-size: 16rem;
+    min-block-size: clamp(12rem, 48cqi, 16rem);
 
     i {
       --hue: attr(data-hue type(<number>), 24);
-      --drop: calc(2rem + mod(sibling-index() * 3, 4) * 1.45rem);
+      --drop: calc(
+        clamp(1.35rem, 6cqi, 2rem) +
+          mod(sibling-index() * 3, 4) * clamp(1rem, 4.4cqi, 1.45rem)
+      );
       --fill: oklch(50% 0.14 var(--hue));
       --band: oklch(78% 0.085 var(--hue));
-      --fill: --bauble-fill(var(--hue));
-      --band: --bauble-band(var(--hue));
       position: relative;
-      inline-size: clamp(3.6rem, 11cqi, 4.9rem);
+      inline-size: clamp(2.85rem, 19cqi, 4.9rem);
       aspect-ratio: 1;
       margin-block-start: var(--drop);
       border-radius: 50%;
@@ -65,7 +69,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-trigger: none) {
+      @supports (animation-trigger: none) {
       .baubles i {
         animation:
           drop-in 780ms var(--spring) both,
@@ -77,6 +81,14 @@
         animation-trigger:
           var(--trig) play-forwards play-backwards,
           var(--trig) play pause;
+      }
+    }
+
+    @supports not (animation-trigger: none) {
+      .baubles i {
+        animation: swing 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        animation-duration: calc(2.4s + var(--bi, 1) * 0.25s);
+        animation-delay: calc(var(--bi, 1) * -0.65s);
       }
     }
   }
@@ -97,7 +109,41 @@
     }
   }
 
+  @supports not (font-size: attr(data-size type(<length>), 1rem)) {
+    .baubles i {
+      &[data-hue="24"] { --hue: 24; }
+      &[data-hue="78"] { --hue: 78; }
+      &[data-hue="158"] { --hue: 158; }
+      &[data-hue="245"] { --hue: 245; }
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .baubles i {
+      --drop: calc(
+        clamp(1.35rem, 6cqi, 2rem) +
+          mod(var(--bi) * 3, 4) * clamp(1rem, 4.4cqi, 1.45rem)
+      );
+
+      &:nth-child(1) { --bi: 1; }
+      &:nth-child(2) { --bi: 2; }
+      &:nth-child(3) { --bi: 3; }
+      &:nth-child(4) { --bi: 4; }
+    }
+  }
+
+  @supports (z-index: sibling-index()) {
+    .baubles i {
+      --bi: sibling-index();
+    }
+  }
+
   @supports (color: --bauble-fill(24)) {
+    .baubles i {
+      --fill: --bauble-fill(var(--hue));
+      --band: --bauble-band(var(--hue));
+    }
+
     .support-pill[data-feature="function"] {
       background-color: oklch(93% 0.03 158);
       color: var(--pine-dark);

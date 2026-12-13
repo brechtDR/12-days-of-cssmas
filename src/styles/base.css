@@ -123,7 +123,24 @@
           infinite alternate;
       animation-delay:
         calc(mod(var(--i) * 13, 10) * -1.7s),
-        calc(sibling-index() * -0.4s);
+        calc(var(--i) * -0.4s);
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .snow i {
+      &:nth-child(6n + 1) { --i: 1; }
+      &:nth-child(6n + 2) { --i: 5; }
+      &:nth-child(6n + 3) { --i: 11; }
+      &:nth-child(6n + 4) { --i: 17; }
+      &:nth-child(6n + 5) { --i: 23; }
+      &:nth-child(6n) { --i: 29; }
+      &:nth-child(7n + 2) { inset-inline-start: 14%; }
+      &:nth-child(7n + 4) { inset-inline-start: 42%; }
+      &:nth-child(7n + 6) { inset-inline-start: 71%; }
+      &:nth-child(5n + 3) { inset-inline-start: 86%; }
+      &:nth-child(4n + 2) { inset-block-start: 28%; }
+      &:nth-child(4n + 3) { inset-block-start: 64%; }
     }
   }
 

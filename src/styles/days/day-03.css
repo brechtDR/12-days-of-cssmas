@@ -1,7 +1,9 @@
 /* Day 3: curved CSS shape() clipping & morphing */
 @layer day3 {
   .firs-stage {
+    container: firs / inline-size;
     inline-size: 100%;
+    overflow-x: clip;
     display: grid;
     justify-items: center;
     align-content: center;
@@ -11,12 +13,16 @@
     display: flex;
     align-items: end;
     justify-content: center;
+    max-inline-size: 100%;
 
     i {
+      --scale: min(1rem, 3.7cqi);
       --shift: calc((sibling-index() - 1) * 5%);
-      block-size: calc(15.5rem - abs(sibling-index() - 2) * 3.6rem);
+      block-size: calc(
+        15.5 * var(--scale) - abs(sibling-index() - 2) * 3.6 * var(--scale)
+      );
       aspect-ratio: 3 / 4;
-      margin-inline: -1.15rem;
+      margin-inline: calc(-1.15 * var(--scale));
       clip-path: var(--fir);
       transform-origin: 50% 100%;
       background:
@@ -27,8 +33,16 @@
           oklch(calc(36% + var(--shift)) 0.082 162) 50% 100%
         );
 
+      &:first-child {
+        margin-inline-start: 0;
+      }
+
       &:nth-child(2) {
         z-index: 1;
+      }
+
+      &:last-child {
+        margin-inline-end: 0;
       }
     }
   }
@@ -58,6 +72,44 @@
       clip-path: var(--sapling);
       scale: 0.92 0.55;
       translate: 0 10px;
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .firs i {
+      --shift: 0%;
+      block-size: calc(11.9 * var(--scale));
+
+      &:nth-child(2) {
+        --shift: 5%;
+        block-size: calc(15.5 * var(--scale));
+      }
+
+      &:nth-child(3) {
+        --shift: 10%;
+      }
+    }
+  }
+
+  @supports not (clip-path: shape(from 0% 0%, line to 100% 100%)) {
+    .firs i {
+      clip-path: polygon(
+        50% 0%,
+        74% 33%,
+        60% 30%,
+        88% 63%,
+        70% 59%,
+        98% 89%,
+        56% 89%,
+        56% 100%,
+        44% 100%,
+        44% 89%,
+        2% 89%,
+        30% 59%,
+        12% 63%,
+        40% 30%,
+        26% 33%
+      );
     }
   }
 

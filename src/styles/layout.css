@@ -5,6 +5,7 @@
   }
 
   .cover-stage {
+    container: cover / inline-size;
     position: sticky;
     inset-block-start: 0;
     block-size: 100svh;
@@ -19,7 +20,11 @@
     inset-block-start: 0;
     z-index: 10;
     padding: 0.65rem 0.75rem;
-    container-type: scroll-state;
+    container: tracker / inline-size;
+
+    @supports (container-type: scroll-state) {
+      container: tracker / inline-size scroll-state;
+    }
 
     ol {
       list-style: none;
@@ -27,6 +32,10 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.3rem;
+    }
+
+    li {
+      flex-shrink: 0;
     }
 
     a {
@@ -71,6 +80,40 @@
       box-shadow 220ms var(--ease-out);
   }
 
+  @container tracker (width < 34rem) {
+    .tracker-inner {
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      padding: 0.28rem 0.35rem;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .tracker ol {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: clamp(0.12rem, 0.65cqi, 0.28rem);
+      margin-inline: auto;
+    }
+
+    .tracker a {
+      inline-size: clamp(1.55rem, 6.8cqi, 2.05rem);
+      font-size: clamp(0.64rem, 2.4cqi, 0.74rem);
+      scroll-snap-align: center;
+    }
+  }
+
+  @supports not (container-type: scroll-state) {
+    .tracker-inner {
+      background-color: oklch(18% 0.032 168 / 0.9);
+      border-color: oklch(78% 0.125 82 / 0.25);
+      box-shadow: 0 10px 28px -10px oklch(0% 0 0 / 0.55);
+      backdrop-filter: blur(10px);
+    }
+  }
+
   @container scroll-state(stuck: top) {
     .tracker-inner {
       background-color: oklch(18% 0.032 168 / 0.94);
@@ -99,6 +142,33 @@
     --trig: attr(data-trigger type(<custom-ident>));
   }
 
+  @supports not (font-size: attr(data-size type(<length>), 1rem)) {
+    [data-trigger="--day-1"] { --trig: --day-1; }
+    [data-trigger="--day-2"] { --trig: --day-2; }
+    [data-trigger="--day-3"] { --trig: --day-3; }
+    [data-trigger="--day-4"] { --trig: --day-4; }
+    [data-trigger="--day-5"] { --trig: --day-5; }
+    [data-trigger="--day-6"] { --trig: --day-6; }
+    [data-trigger="--day-7"] { --trig: --day-7; }
+    [data-trigger="--day-8"] { --trig: --day-8; }
+    [data-trigger="--day-9"] { --trig: --day-9; }
+    [data-trigger="--day-10"] { --trig: --day-10; }
+    [data-trigger="--day-11"] { --trig: --day-11; }
+    [data-trigger="--day-12"] { --trig: --day-12; }
+    [data-trigger="--finale"] { --trig: --finale; }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .days {
+      counter-reset: day-no 0;
+    }
+
+    .day {
+      counter-reset: none;
+      counter-increment: day-no;
+    }
+  }
+
   .day {
     container: day / inline-size;
     counter-reset: day-no sibling-index();
@@ -107,7 +177,7 @@
     display: grid;
     place-items: center;
     min-block-size: 100svh;
-    padding: 8vh 1rem;
+    padding: clamp(2.25rem, 6svh, 5rem) clamp(0.6rem, 2.5vw, 1rem);
     scroll-margin-block-start: 4rem;
   }
 
@@ -116,6 +186,7 @@
     isolation: isolate;
     inline-size: min(100%, 76rem);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.35rem 3rem;
     grid-template-areas:
       "verse"
@@ -123,10 +194,10 @@
       "snippet"
       "note"
       "support";
-    padding: clamp(1.75rem, 4.5cqi, 3.75rem);
+    padding: clamp(1.2rem, 4.5cqi, 3.75rem);
     background-color: var(--paper);
     color: var(--paper-ink);
-    border-radius: clamp(1.25rem, 3cqi, 2.25rem);
+    border-radius: clamp(1rem, 3cqi, 2.25rem);
     corner-shape: scoop;
     box-shadow:
       inset 0 0 0 1px oklch(100% 0 0 / 0.55),
@@ -139,7 +210,7 @@
       z-index: -1;
       inset-block-start: 0.16em;
       inset-inline-end: 0.3em;
-      font-size: clamp(4.5rem, 16cqi, 10rem);
+      font-size: clamp(3.25rem, 15cqi, 10rem);
       font-weight: 900;
       line-height: 1;
       font-variation-settings:
@@ -147,6 +218,22 @@
         "WONK" 0;
       color: oklch(89% 0.02 80);
       pointer-events: none;
+    }
+  }
+
+  @container day (width < 36rem) {
+    .page {
+      gap: 1.1rem;
+
+      &::before {
+        inset-block-start: 0.22em;
+        inset-inline-end: 0.26em;
+        opacity: 0.55;
+      }
+    }
+
+    .verse {
+      gap: 0.65rem;
     }
   }
 
@@ -159,6 +246,10 @@
         "snippet stage"
         "note stage"
         "support support";
+    }
+
+    .stage {
+      min-block-size: 19rem;
     }
 
     .day:nth-child(even) .page {
@@ -176,6 +267,7 @@
 
   .verse {
     grid-area: verse;
+    min-inline-size: 0;
     display: grid;
     gap: 0.85rem;
     align-content: start;
@@ -183,21 +275,23 @@
 
   .stage {
     grid-area: stage;
+    min-inline-size: 0;
     align-self: center;
-    min-block-size: 19rem;
+    min-block-size: clamp(11rem, 34cqi, 19rem);
     display: grid;
     place-items: center;
   }
 
   .finale {
+    container: finale / inline-size;
     --trig: --finale;
     timeline-trigger: var(--trig) view() entry 38% exit 100%;
     min-block-size: 100svh;
     display: grid;
     place-content: center;
     justify-items: center;
-    gap: 2rem;
-    padding: 18vh 1.5rem 15vh;
+    gap: clamp(1.25rem, 4cqi, 2rem);
+    padding: 16svh 1.25rem 14svh;
     text-align: center;
   }
 }

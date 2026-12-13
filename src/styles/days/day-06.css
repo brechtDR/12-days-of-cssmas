@@ -41,7 +41,7 @@
   }
 
   .mini-fir {
-    inline-size: 8.75rem;
+    inline-size: clamp(6.75rem, 28cqi, 8.75rem);
     aspect-ratio: 3 / 4;
     clip-path: var(--fir);
     background:
@@ -63,7 +63,8 @@
   .topper-select {
     font: inherit;
     font-size: 1rem;
-    min-inline-size: 15.5rem;
+    min-inline-size: min(100%, 15.5rem);
+    max-inline-size: 100%;
     padding: 0.6rem 1rem;
     color: var(--paper-ink);
     background-color: var(--paper-2);
@@ -71,6 +72,28 @@
     border-radius: 0.85rem;
     corner-shape: squircle;
     cursor: pointer;
+  }
+
+  @supports not (clip-path: shape(from 0% 0%, line to 100% 100%)) {
+    .mini-fir {
+      clip-path: polygon(
+        50% 0%,
+        74% 33%,
+        60% 30%,
+        88% 63%,
+        70% 59%,
+        98% 89%,
+        56% 89%,
+        56% 100%,
+        44% 100%,
+        44% 89%,
+        2% 89%,
+        30% 59%,
+        12% 63%,
+        40% 30%,
+        26% 33%
+      );
+    }
   }
 
   @supports (appearance: base-select) {

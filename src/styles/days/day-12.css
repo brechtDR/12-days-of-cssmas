@@ -1,6 +1,7 @@
 /* Day 12: sibling-count() radial drum circle */
 @layer day12 {
   .drums {
+    inline-size: 100%;
     grid-template-areas: "all";
 
     > * {
@@ -8,7 +9,7 @@
     }
 
     b {
-      font-size: clamp(3rem, 10cqi, 4.75rem);
+      font-size: clamp(2.4rem, 11cqi, 4.75rem);
       font-weight: 900;
       line-height: 1;
       font-variation-settings:
@@ -73,6 +74,13 @@
         animation-trigger: var(--trig) play-forwards play-backwards;
       }
     }
+
+    @supports not (animation-trigger: none) {
+      .drum-circle i {
+        animation: drum-beat 1.3s var(--ease-out) infinite;
+        animation-delay: calc(var(--ci, 1) / 12 * 1.3s);
+      }
+    }
   }
 
   @keyframes drum-in {
@@ -93,7 +101,30 @@
     }
   }
 
+  @supports not (z-index: sibling-index()) {
+    .drum-circle i {
+      --angle: calc(360deg / 12 * var(--ci) - 90deg);
+
+      &:nth-child(1) { --ci: 1; }
+      &:nth-child(2) { --ci: 2; }
+      &:nth-child(3) { --ci: 3; }
+      &:nth-child(4) { --ci: 4; }
+      &:nth-child(5) { --ci: 5; }
+      &:nth-child(6) { --ci: 6; }
+      &:nth-child(7) { --ci: 7; }
+      &:nth-child(8) { --ci: 8; }
+      &:nth-child(9) { --ci: 9; }
+      &:nth-child(10) { --ci: 10; }
+      &:nth-child(11) { --ci: 11; }
+      &:nth-child(12) { --ci: 12; }
+    }
+  }
+
   @supports (z-index: sibling-index()) {
+    .drum-circle i {
+      --ci: sibling-index();
+    }
+
     .support-pill[data-feature="sibling-count"] {
       background-color: oklch(93% 0.03 158);
       color: var(--pine-dark);

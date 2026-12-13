@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: center;
     align-content: center;
-    gap: 0.6rem 1.4rem;
+    gap: clamp(0.45rem, 2cqi, 0.6rem) clamp(0.9rem, 3.5cqi, 1.4rem);
     max-inline-size: 25rem;
     margin-inline: auto;
 
@@ -36,6 +36,14 @@
           var(--trig) play pause;
       }
     }
+
+    @supports not (animation-trigger: none) {
+      .dancers i {
+        animation: flake-dance var(--speed, 2.6s) cubic-bezier(0.37, 0, 0.63, 1)
+          infinite alternate;
+        animation-delay: calc(var(--di, 1) * -0.37s);
+      }
+    }
   }
 
   @keyframes flake-dance {
@@ -49,7 +57,31 @@
     }
   }
 
+  @supports (z-index: sibling-index()) {
+    .dancers i {
+      --di: sibling-index();
+    }
+  }
+
+  @supports not (font-size: attr(data-size type(<length>), 1rem)) {
+    .dancers i {
+      &:nth-child(1) { --di: 1; font-size: 2.4rem; --hue: 210; --spin: 0deg; --speed: 2.4s; }
+      &:nth-child(2) { --di: 2; font-size: 3.6rem; --hue: 78; --spin: 30deg; --speed: 3.1s; }
+      &:nth-child(3) { --di: 3; font-size: 2rem; --hue: 24; --spin: -20deg; --speed: 1.9s; }
+      &:nth-child(4) { --di: 4; font-size: 4.2rem; --hue: 158; --spin: 10deg; --speed: 3.6s; }
+      &:nth-child(5) { --di: 5; font-size: 2.8rem; --hue: 255; --spin: 45deg; --speed: 2.2s; }
+      &:nth-child(6) { --di: 6; font-size: 3.2rem; --hue: 62; --spin: -35deg; --speed: 2.8s; }
+      &:nth-child(7) { --di: 7; font-size: 2.2rem; --hue: 195; --spin: 15deg; --speed: 2s; }
+      &:nth-child(8) { --di: 8; font-size: 3.8rem; --hue: 16; --spin: -10deg; --speed: 3.3s; }
+      &:nth-child(9) { --di: 9; font-size: 2.6rem; --hue: 140; --spin: 25deg; --speed: 2.6s; }
+    }
+  }
+
   @supports (font-size: attr(data-size type(<length>), 1rem)) {
+    .dancers i {
+      --speed: attr(data-speed type(<time>), 2.6s);
+    }
+
     .support-pill[data-feature="attr"] {
       background-color: oklch(93% 0.03 158);
       color: var(--pine-dark);

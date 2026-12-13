@@ -1,18 +1,20 @@
 /* Day 7: corner-shape */
 @layer day7 {
   .presents {
+    container: presents / inline-size;
+    inline-size: 100%;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-content: center;
-    gap: 2.5rem 1.35rem;
-    padding-block: 1rem 2rem;
+    gap: clamp(2.1rem, 6cqi, 2.5rem) clamp(0.9rem, 4cqi, 1.35rem);
+    padding-block: 0.75rem 1.75rem;
 
     li {
       --hue: calc(20 + mod(sibling-index(), 3) * 68 + sibling-index() * 5);
       position: relative;
-      inline-size: clamp(4.75rem, 14cqi, 5.85rem);
+      inline-size: clamp(4.15rem, 24cqi, 5.85rem);
       aspect-ratio: 1;
       border-radius: 38%;
       corner-shape: attr(data-shape type(*), round);
@@ -23,11 +25,11 @@
 
       span {
         position: absolute;
-        inset-block-start: calc(100% + 0.55rem);
-        inset-inline: -1rem;
+        inset-block-start: calc(100% + 0.5rem);
+        inset-inline: -0.75rem;
         text-align: center;
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: clamp(0.65rem, 2.2cqi, 0.72rem);
         font-weight: 700;
         color: var(--paper-ink);
       }
@@ -49,6 +51,20 @@
       opacity: 0;
       translate: 0 -22px;
       scale: 0.9;
+    }
+  }
+
+  @supports not (z-index: sibling-index()) {
+    .presents li {
+      --hue: calc(20 + mod(var(--pi), 3) * 68 + var(--pi) * 5);
+
+      &:nth-child(1) { --pi: 1; }
+      &:nth-child(2) { --pi: 2; }
+      &:nth-child(3) { --pi: 3; }
+      &:nth-child(4) { --pi: 4; }
+      &:nth-child(5) { --pi: 5; }
+      &:nth-child(6) { --pi: 6; }
+      &:nth-child(7) { --pi: 7; }
     }
   }
 

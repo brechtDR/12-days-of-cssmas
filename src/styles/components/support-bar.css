@@ -1,5 +1,6 @@
 @layer components {
   .support-bar {
+    container: support / inline-size;
     grid-area: support;
     display: flex;
     flex-wrap: wrap;
@@ -9,6 +10,14 @@
     padding-block-start: 1.15rem;
     margin-block-start: 0.25rem;
     border-block-start: 1px solid var(--paper-rule);
+  }
+
+  @container support (width < 32rem) {
+    .baseline-card {
+      inline-size: 100%;
+      justify-content: space-between;
+      padding: 0.5rem 0.7rem;
+    }
   }
 
   .support-pill {
